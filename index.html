@@ -8,6 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Portal Alcalá" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
   <title>Control de Obra - Portal Alcalá | LUX Ingenieros</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
@@ -15,7 +18,6 @@
       --bg: #080d1a;
       --surface: #111827;
       --surface-elevated: #1e293b;
-      --surface-3: #334155;
       --primary: #f59e0b;
       --primary-dark: #d97706;
       --primary-glow: rgba(245, 158, 11, 0.28);
@@ -48,7 +50,6 @@
       padding-bottom: calc(88px + env(safe-area-inset-bottom));
     }
 
-    /* Header móvil limpio */
     header {
       position: sticky;
       top: 0;
@@ -61,7 +62,7 @@
     }
 
     .header-top {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -143,7 +144,7 @@
     }
 
     .container {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       padding: 12px 12px;
     }
@@ -170,11 +171,11 @@
       gap: 8px;
     }
 
-    /* Pestañas principales de Área (Sótano / Niveles / Otros) */
+    /* 4 pestañas: Sótanos | Niveles 1-21 | Otros | Mapa Torre 21x8 */
     .zone-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
       background: var(--bg);
       padding: 4px;
       border-radius: 12px;
@@ -186,9 +187,9 @@
       background: transparent;
       border: none;
       color: var(--muted);
-      padding: 9px 6px;
+      padding: 8px 4px;
       border-radius: 9px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -249,7 +250,6 @@
       border-color: var(--primary);
     }
 
-    /* Chips horizontales rápidos */
     .level-chips {
       display: flex;
       gap: 6px;
@@ -294,7 +294,7 @@
       color: var(--text);
     }
 
-    /* Botonera rápida de Apartamentos (1 al 8 + Pasillo) */
+    /* Botonera Apartamentos */
     .apto-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -324,6 +324,54 @@
       grid-column: span 2;
     }
 
+    /* Chips Subcontratista & Estado */
+    .meta-pills-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 4px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+    }
+
+    .mini-pill {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 2px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .mini-pill.active {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-light);
+    }
+
+    .mini-pill.status-obs.active {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .mini-pill.status-ok.active {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
     .field-group {
       margin-bottom: 10px;
     }
@@ -336,24 +384,25 @@
       font-weight: 600;
     }
 
+    /* Acciones de Cámara + Ráfaga + Anotación */
     .capture-actions {
       display: grid;
-      grid-template-columns: 2.2fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1.5fr 1.2fr 0.9fr;
+      gap: 6px;
       margin-top: 12px;
     }
 
     .btn {
       border: none;
       border-radius: 12px;
-      padding: 14px 12px;
-      font-size: 14px;
+      padding: 13px 8px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       transition: transform 0.1s ease;
     }
 
@@ -365,6 +414,12 @@
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #090d16;
       box-shadow: 0 4px 16px var(--primary-glow);
+    }
+
+    .btn-burst {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.45);
     }
 
     .btn-gallery {
@@ -408,14 +463,85 @@
       color: var(--muted);
     }
 
-    /* Galería */
+    /* Matriz Visual Torre 21x8 */
+    .matrix-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .matrix-table th {
+      background: var(--bg);
+      color: var(--muted);
+      padding: 6px 4px;
+      border: 1px solid var(--border-light);
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+    }
+
+    .matrix-table td {
+      border: 1px solid var(--border);
+      padding: 5px 3px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .matrix-lvl {
+      background: var(--bg);
+      color: var(--text);
+      text-align: left;
+      padding-left: 8px !important;
+      white-space: nowrap;
+    }
+
+    .cell-empty {
+      background: rgba(15, 23, 42, 0.6);
+      color: #475569;
+    }
+
+    .cell-has {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+    }
+
+    .cell-obs {
+      background: rgba(239, 68, 68, 0.25);
+      color: #fca5a5;
+    }
+
+    .matrix-legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* Galería y Filtros */
     .gallery-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .gallery-header h2 {
@@ -426,6 +552,16 @@
       align-items: center;
       gap: 6px;
     }
+
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
 
     .photo-grid {
       display: grid;
@@ -449,6 +585,10 @@
       flex-direction: column;
     }
 
+    .photo-card.is-obs {
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+
     .photo-thumb-wrap {
       position: relative;
       aspect-ratio: 4 / 3;
@@ -467,8 +607,7 @@
       position: absolute;
       top: 6px;
       left: 6px;
-      right: 6px;
-      background: rgba(8, 13, 26, 0.86);
+      background: rgba(8, 13, 26, 0.88);
       color: var(--primary);
       font-size: 10px;
       font-weight: 800;
@@ -478,8 +617,24 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      width: fit-content;
       max-width: calc(100% - 12px);
+    }
+
+    .photo-tag-bottom {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(8, 13, 26, 0.88);
+      color: var(--accent);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .photo-tag-bottom.obs {
+      background: rgba(239, 68, 68, 0.9);
+      color: #fff;
     }
 
     .photo-meta {
@@ -508,6 +663,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 4px;
       padding-top: 5px;
       border-top: 1px solid var(--border);
       margin-top: 3px;
@@ -528,7 +684,6 @@
       line-height: 1.4;
     }
 
-    /* Barra inferior fija */
     .bottom-bar {
       position: fixed;
       bottom: 0;
@@ -551,14 +706,14 @@
       border-radius: 10px;
     }
 
-    /* Modal Vista Previa */
+    /* Modales (Vista Previa + Editor/Anotador con dedo + Cámara Continua) */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.94);
+      background: rgba(2, 6, 23, 0.96);
       z-index: 100;
-      padding: 14px;
+      padding: 12px;
       overflow-y: auto;
       align-items: center;
       justify-content: center;
@@ -579,7 +734,7 @@
 
     .modal-img {
       width: 100%;
-      max-height: 62vh;
+      max-height: 58vh;
       object-fit: contain;
       background: #000;
       display: block;
@@ -587,6 +742,71 @@
 
     .modal-body {
       padding: 14px;
+    }
+
+    /* Cámara Continua (Modo Ráfaga) */
+    .burst-video-wrap {
+      position: relative;
+      width: 100%;
+      background: #000;
+      aspect-ratio: 3 / 4;
+      max-height: 64vh;
+      overflow: hidden;
+    }
+
+    #burstVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .burst-overlay-info {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      background: rgba(8, 13, 26, 0.8);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .shutter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      background: var(--surface);
+    }
+
+    .btn-shutter {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 4px solid #fff;
+      box-shadow: 0 0 20px var(--primary-glow);
+      cursor: pointer;
+    }
+
+    .btn-shutter:active {
+      transform: scale(0.92);
+    }
+
+    /* Editor / Dibujo con el dedo */
+    #drawCanvas {
+      width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+      background: #000;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
     }
 
     .toast {
@@ -601,12 +821,11 @@
       padding: 9px 16px;
       border-radius: 999px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-      z-index: 200;
+      z-index: 250;
       display: none;
       white-space: nowrap;
     }
 
-    /* Impresión / PDF */
     @media print {
       body { background: #fff; color: #000; padding: 0; }
       header, .capture-card, .bottom-bar, .no-print { display: none !important; }
@@ -646,21 +865,20 @@
     <p style="margin:4px 0 0; font-size:13px;" id="printSubtitle">LUX Ingenieros</p>
   </div>
 
-  <!-- Panel de Selección y Cámara -->
+  <!-- Navegación Principal -->
   <div class="card capture-card">
     <div class="section-label">
       <span>1. Área del Proyecto</span>
       <span id="folderBadge" style="color: var(--primary);">0 fotos aquí</span>
     </div>
 
-    <!-- Pestañas de Área: Sótanos | Niveles 1-21 | Otros -->
     <div class="zone-tabs" id="zoneTabs">
       <button type="button" class="zone-tab" data-category="sotanos">
         <span>🅿️ Sótanos</span>
         <span class="tab-count" id="countCatSotanos">0 fotos</span>
       </button>
       <button type="button" class="zone-tab active" data-category="niveles">
-        <span>🏢 Niveles 1–21</span>
+        <span>🏢 Niveles</span>
         <span class="tab-count" id="countCatNiveles">0 fotos</span>
       </button>
       <button type="button" class="zone-tab" data-category="otros">
@@ -669,14 +887,13 @@
       </button>
     </div>
 
-    <!-- Selector de Carpeta dentro de la categoría -->
     <div class="select-wrap">
       <select id="folderSelect"></select>
     </div>
 
     <div class="level-chips" id="folderChips"></div>
 
-    <!-- Sección Sub-zona (Apartamentos 1-8 / Pasillos) solo cuando está en Niveles -->
+    <!-- Ubicación dentro del Nivel (solo Niveles 1-21) -->
     <div id="subzonaSection" style="margin-top: 12px;">
       <div class="section-label" style="margin-bottom: 4px;">
         <span>2. Ubicación en el Nivel</span>
@@ -696,7 +913,7 @@
       </div>
     </div>
 
-    <!-- Selector dinámico de Partidas según Área (Sótano vs Nivel vs Otros) -->
+    <!-- Partida Eléctrica -->
     <div style="margin-top: 12px;" class="field-group">
       <label for="partidaSelect" id="partidaLabel">3. Partida Eléctrica</label>
       <div class="select-wrap">
@@ -704,26 +921,67 @@
       </div>
     </div>
 
-    <div class="field-group" style="margin-bottom: 0;">
+    <!-- Subcontratista (LUX / ENG / SEMAT) y Estado (Avance / Observación) -->
+    <div class="meta-pills-row">
+      <div>
+        <div class="section-label" style="margin-bottom:4px;"><span>Cuadrilla</span></div>
+        <div class="pill-group" id="teamGroup">
+          <button type="button" class="mini-pill active" data-team="LUX">LUX</button>
+          <button type="button" class="mini-pill" data-team="ENG">ENG</button>
+          <button type="button" class="mini-pill" data-team="SEMAT">SEMAT</button>
+        </div>
+      </div>
+      <div>
+        <div class="section-label" style="margin-bottom:4px;"><span>Estado</span></div>
+        <div class="pill-group" id="statusGroup">
+          <button type="button" class="mini-pill status-ok active" data-status="Avance">✅ Avance</button>
+          <button type="button" class="mini-pill status-obs" data-status="Observación">⚠️ Pendiente</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-group" style="margin-top: 10px; margin-bottom: 0;">
       <label for="notaInput">Detalle o nota en sitio (opcional)</label>
       <input type="text" id="notaInput" placeholder="Ej. Avance 80%, tubería 1 1/4'' hacia tablero..." />
     </div>
 
     <div class="toggle-row">
-      <span>Estampar sello técnico (Área, Partida y Fecha)</span>
+      <span>Estampar sello técnico (Nivel, Cuadrilla, Partida y Fecha)</span>
       <input type="checkbox" id="stampToggle" checked style="width:18px; height:18px; accent-color: var(--primary);" />
     </div>
 
     <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" />
     <input type="file" id="galleryInput" accept="image/*" multiple style="display:none;" />
 
+    <!-- Botones de Captura: Foto Normal | Ráfaga Continua | Galería -->
     <div class="capture-actions">
       <button type="button" class="btn btn-camera" id="btnOpenCamera">
-        📷 Tomar Foto
+        📷 Foto
+      </button>
+      <button type="button" class="btn btn-burst" id="btnOpenBurst">
+        ⚡ Ráfaga
       </button>
       <button type="button" class="btn btn-gallery" id="btnOpenGallery">
-        🖼️ Galería
+        🖼️ Subir
       </button>
+    </div>
+  </div>
+
+  <!-- Matriz Visual de Torre 21x8 (Colapsable / Vista rápida) -->
+  <div class="card no-print">
+    <div class="gallery-header" style="margin-bottom: 6px;">
+      <h2>🏢 Mapa de Control Torre (21×8)</h2>
+      <button type="button" class="btn btn-sm btn-outline" id="btnToggleMatrix">Mostrar Mapa</button>
+    </div>
+    <div id="matrixContainer" style="display:none;">
+      <div class="matrix-legend">
+        <span><span class="legend-dot" style="background:rgba(16,185,129,0.5);"></span>Con evidencia</span>
+        <span><span class="legend-dot" style="background:rgba(239,68,68,0.6);"></span>Con observación</span>
+        <span><span class="legend-dot" style="background:#1e293b;"></span>Sin fotos (toca celda para ir)</span>
+      </div>
+      <div class="matrix-wrap">
+        <table class="matrix-table" id="towerMatrixTable"></table>
+      </div>
     </div>
   </div>
 
@@ -735,6 +993,15 @@
         <button type="button" class="btn btn-sm btn-outline" id="btnFilterAll">Ver Todo</button>
         <button type="button" class="btn btn-sm btn-danger" id="btnClearLevel">Vaciar</button>
       </div>
+    </div>
+
+    <!-- Filtros rápidos en galería -->
+    <div class="filter-bar no-print" id="galleryFilters">
+      <button type="button" class="chip active" data-gfilter="ALL">Todas</button>
+      <button type="button" class="chip" data-gfilter="OBS">⚠️ Solo Pendientes</button>
+      <button type="button" class="chip" data-gfilter="LUX">LUX</button>
+      <button type="button" class="chip" data-gfilter="ENG">ENG</button>
+      <button type="button" class="chip" data-gfilter="SEMAT">SEMAT</button>
     </div>
 
     <div id="photoGrid" class="photo-grid"></div>
@@ -754,7 +1021,7 @@
   </button>
 </div>
 
-<!-- Modal Vista Previa -->
+<!-- Modal Vista Previa + Opción Marcar/Rayar -->
 <div id="previewModal" class="modal no-print">
   <div class="modal-content">
     <img id="modalImg" class="modal-img" src="" alt="Vista previa" />
@@ -766,87 +1033,63 @@
         </div>
         <button type="button" class="btn btn-sm btn-outline" id="btnCloseModal">Cerrar</button>
       </div>
-      <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
-        <a id="btnDownloadSingle" class="btn btn-sm btn-camera" download="foto.jpg">Guardar en Teléfono</a>
+      <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn btn-sm btn-burst" id="btnAnnotatePhoto">✏️ Marcar / Señalar</button>
+        <a id="btnDownloadSingle" class="btn btn-sm btn-camera" download="foto.jpg">Guardar JPG</a>
         <button type="button" class="btn btn-sm btn-danger" id="btnDeleteModal">Eliminar</button>
       </div>
     </div>
   </div>
 </div>
 
+<!-- Modal Dibujo / Señalización con el dedo -->
+<div id="drawModal" class="modal no-print">
+  <div class="modal-content">
+    <div style="padding:10px 14px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-light);">
+      <strong style="font-size:13px;">✏️ Marca con el dedo el detalle en obra</strong>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn btn-sm btn-outline" id="btnClearDraw">Limpiar</button>
+        <button type="button" class="btn btn-sm btn-outline" id="btnCancelDraw">Cancelar</button>
+      </div>
+    </div>
+    <canvas id="drawCanvas"></canvas>
+    <div style="padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn btn-sm" style="background:#ef4444; color:#fff;" data-color="#ef4444">Rojo</button>
+        <button type="button" class="btn btn-sm" style="background:#f59e0b; color:#000;" data-color="#f59e0b">Amarillo</button>
+        <button type="button" class="btn btn-sm" style="background:#38bdf8; color:#000;" data-color="#38bdf8">Azul</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-success" id="btnSaveDraw">💾 Guardar Marca</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Cámara Continua (Modo Ráfaga) -->
+<div id="burstModal" class="modal no-print">
+  <div class="modal-content">
+    <div class="burst-video-wrap">
+      <video id="burstVideo" autoplay playsinline muted></video>
+      <div class="burst-overlay-info">
+        <div>
+          <strong id="burstTargetLabel" style="color:var(--primary); display:block;">Nivel 1 — Pasillo</strong>
+          <span id="burstPartidaLabel" style="font-size:11px; color:#e2e8f0;">Canalizado en Losa</span>
+        </div>
+        <span id="burstSessionCount" class="stats-pill">0 tomadas</span>
+      </div>
+    </div>
+    <div class="shutter-bar">
+      <button type="button" class="btn btn-sm btn-outline" id="btnCloseBurst">Listo / Salir</button>
+      <button type="button" class="btn-shutter" id="btnTakeBurstShot" title="Capturar foto"></button>
+      <span style="font-size:11px; color:var(--muted); width:68px; text-align:right;">Toca para disparar</span>
+    </div>
+  </div>
+</div>
+
 <script>
-  // =========================================================
-  // 1. SOPORTE PWA (MANIFIESTO + SERVICE WORKER DINÁMICO)
-  // =========================================================
-  (function setupPWA() {
-    try {
-      // Crear ícono SVG embebido para la app instalable
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-        <rect width="512" height="512" rx="96" fill="#0f172a"/>
-        <rect x="44" y="44" width="424" height="424" rx="72" fill="none" stroke="#f59e0b" stroke-width="20"/>
-        <text x="256" y="245" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="135" fill="#f59e0b">LUX</text>
-        <text x="256" y="345" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="48" fill="#f8fafc">PORTAL ALCALÁ</text>
-      </svg>`;
-      const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgIcon)));
-
-      // Asociar apple-touch-icon
-      const appleIcon = document.createElement('link');
-      appleIcon.rel = 'apple-touch-icon';
-      appleIcon.href = iconUrl;
-      document.head.appendChild(appleIcon);
-
-      // Generar Web App Manifest dinámico
-      const baseUrl = window.location.href.split('#')[0].split('?')[0];
-      const manifest = {
-        name: 'Control de Obra - Portal Alcalá',
-        short_name: 'Portal Alcalá',
-        description: 'Registro fotográfico por niveles, sótanos y apartamentos - LUX Ingenieros',
-        start_url: baseUrl,
-        scope: baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1),
-        display: 'standalone',
-        orientation: 'portrait',
-        background_color: '#080d1a',
-        theme_color: '#0f172a',
-        icons: [
-          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-        ]
-      };
-
-      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-      const manifestLink = document.createElement('link');
-      manifestLink.rel = 'manifest';
-      manifestLink.href = URL.createObjectURL(manifestBlob);
-      document.head.appendChild(manifestLink);
-
-      // Registrar Service Worker desde Blob si está en HTTPS
-      if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
-        const swCode = `
-          const CACHE_NAME = 'portal-alcala-v2';
-          self.addEventListener('install', (e) => {
-            self.skipWaiting();
-          });
-          self.addEventListener('activate', (e) => {
-            e.waitUntil(clients.claim());
-          });
-          self.addEventListener('fetch', (e) => {
-            e.respondWith(
-              fetch(e.request).then((res) => {
-                const copy = res.clone();
-                caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy)).catch(() => {});
-                return res;
-              }).catch(() => caches.match(e.request))
-            );
-          });
-        `;
-        const swBlob = new Blob([swCode], { type: 'application/javascript' });
-        const swUrl = URL.createObjectURL(swBlob);
-        navigator.serviceWorker.register(swUrl).catch(() => {});
-      }
-    } catch (e) {
-      console.warn('PWA setup notice:', e);
-    }
-  })();
+  // Registrar Service Worker externo si está en HTTPS
+  if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
 
   let deferredInstallPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => {
@@ -866,17 +1109,12 @@
     deferredInstallPrompt = null;
   });
 
-  // =========================================================
-  // 2. ESTRUCTURA DE ÁREAS, NIVELES Y PARTIDAS DE PORTAL ALCALÁ
-  // =========================================================
   const FOLDERS = [
-    // Sótanos
     { id: 'Sotano_01', label: 'Sótano 1', shortLabel: 'Sótano 1', category: 'sotanos' },
     { id: 'Sotano_02', label: 'Sótano 2', shortLabel: 'Sótano 2', category: 'sotanos' },
     { id: 'Sotano_03', label: 'Sótano 3', shortLabel: 'Sótano 3', category: 'sotanos' },
     { id: 'Cuarto_Electrico_Sotano', label: 'Cuarto Eléctrico / Subestación', shortLabel: 'Cuarto Eléc.', category: 'sotanos' },
 
-    // Niveles 1 al 21
     ...Array.from({ length: 21 }, (_, i) => ({
       id: `Nivel_${String(i + 1).padStart(2, '0')}`,
       label: `Nivel ${i + 1}`,
@@ -884,7 +1122,6 @@
       category: 'niveles'
     })),
 
-    // Otros / Exteriores / Detalles Generales
     { id: 'Azotea_Cubierta', label: 'Azotea / Cubierta', shortLabel: 'Azotea', category: 'otros' },
     { id: 'Exteriores_Acometidas', label: 'Exteriores / Acometidas', shortLabel: 'Exteriores', category: 'otros' },
     { id: 'Area_Condensadoras', label: 'Área de Condensadoras', shortLabel: 'Condensadoras', category: 'otros' },
@@ -927,13 +1164,18 @@
   const DB_VERSION = 1;
   const STORE_NAME = 'photos';
 
-  let db;
+  let db = null;
   let allPhotos = [];
   let currentCategory = 'niveles';
   let currentFolderId = 'Nivel_01';
   let currentSubzona = 'Pasillo / Áreas Comunes';
+  let currentTeam = 'LUX';
+  let currentStatus = 'Avance';
+  let galleryFilter = 'ALL';
   let viewAllMode = false;
   let activeModalPhotoId = null;
+  let burstStream = null;
+  let burstCount = 0;
 
   function initDB() {
     return new Promise((resolve, reject) => {
@@ -954,6 +1196,7 @@
   }
 
   function getAllPhotosFromDB() {
+    if (!db) return Promise.resolve([]);
     return new Promise((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, 'readonly');
       const store = tx.objectStore(STORE_NAME);
@@ -988,7 +1231,7 @@
     t.textContent = msg;
     t.style.display = 'block';
     clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2300);
+    window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2200);
   }
 
   function formatDateTime(ts) {
@@ -1003,59 +1246,71 @@
     return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
   }
 
-  function processImageFile(file, meta) {
+  function stampCanvas(canvas, meta) {
+    const w = canvas.width;
+    const h = canvas.height;
+    const ctx = canvas.getContext('2d');
+    const barH = Math.max(62, Math.round(h * 0.085));
+    ctx.fillStyle = 'rgba(8, 13, 26, 0.86)';
+    ctx.fillRect(0, h - barH, w, barH);
+
+    ctx.fillStyle = meta.status === 'Observación' ? '#ef4444' : '#f59e0b';
+    ctx.fillRect(0, h - barH, 9, barH);
+
+    const fontSizeMain = Math.max(15, Math.round(barH * 0.33));
+    const fontSizeSub = Math.max(12, Math.round(barH * 0.24));
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = `bold ${fontSizeMain}px sans-serif`;
+    const ubicacionText = meta.subzona ? ` — ${meta.subzona}` : '';
+    const statusBadge = meta.status === 'Observación' ? ' [PENDIENTE]' : '';
+    const line1 = `PORTAL ALCALÁ | ${meta.folderLabel.toUpperCase()}${ubicacionText}${statusBadge}`;
+    ctx.fillText(line1, 18, h - barH + fontSizeMain + 6);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = `${fontSizeSub}px sans-serif`;
+    const line2 = `[${meta.team}] ${meta.partida}  •  ${meta.dateStr}${meta.nota ? '  •  ' + meta.nota : ''}`;
+    ctx.fillText(line2, 18, h - 10);
+  }
+
+  function processImageSource(imgElement, meta) {
+    return new Promise((resolve, reject) => {
+      const MAX_DIM = 1600;
+      let w = imgElement.videoWidth || imgElement.width;
+      let h = imgElement.videoHeight || imgElement.height;
+      if (w > MAX_DIM || h > MAX_DIM) {
+        if (w > h) {
+          h = Math.round((h * MAX_DIM) / w);
+          w = MAX_DIM;
+        } else {
+          w = Math.round((w * MAX_DIM) / h);
+          h = MAX_DIM;
+        }
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(imgElement, 0, 0, w, h);
+
+      if (meta.stamp) {
+        stampCanvas(canvas, meta);
+      }
+
+      canvas.toBlob((blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error('Error al generar JPG'));
+      }, 'image/jpeg', 0.85);
+    });
+  }
+
+  function loadImageFromFile(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = (ev) => {
         const img = new Image();
-        img.onload = () => {
-          const MAX_DIM = 1600;
-          let w = img.width;
-          let h = img.height;
-          if (w > MAX_DIM || h > MAX_DIM) {
-            if (w > h) {
-              h = Math.round((h * MAX_DIM) / w);
-              w = MAX_DIM;
-            } else {
-              w = Math.round((w * MAX_DIM) / h);
-              h = MAX_DIM;
-            }
-          }
-
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-
-          if (meta.stamp) {
-            const barH = Math.max(58, Math.round(h * 0.08));
-            ctx.fillStyle = 'rgba(8, 13, 26, 0.85)';
-            ctx.fillRect(0, h - barH, w, barH);
-
-            ctx.fillStyle = '#f59e0b';
-            ctx.fillRect(0, h - barH, 8, barH);
-
-            const fontSizeMain = Math.max(15, Math.round(barH * 0.34));
-            const fontSizeSub = Math.max(12, Math.round(barH * 0.25));
-
-            ctx.fillStyle = '#f8fafc';
-            ctx.font = `bold ${fontSizeMain}px sans-serif`;
-            const ubicacionText = meta.subzona ? ` — ${meta.subzona}` : '';
-            const line1 = `PORTAL ALCALÁ | ${meta.folderLabel.toUpperCase()}${ubicacionText}`;
-            ctx.fillText(line1, 18, h - barH + fontSizeMain + 6);
-
-            ctx.fillStyle = '#cbd5e1';
-            ctx.font = `${fontSizeSub}px sans-serif`;
-            const line2 = `${meta.partida}  •  ${meta.dateStr}${meta.nota ? '  •  ' + meta.nota : ''}`;
-            ctx.fillText(line2, 18, h - 10);
-          }
-
-          canvas.toBlob((blob) => {
-            if (blob) resolve(blob);
-            else reject(new Error('Error al procesar imagen'));
-          }, 'image/jpeg', 0.85);
-        };
+        img.onload = () => resolve(img);
         img.onerror = reject;
         img.src = ev.target.result;
       };
@@ -1064,49 +1319,59 @@
     });
   }
 
-  async function handleFilesSelected(fileList) {
-    if (!fileList || fileList.length === 0) return;
+  async function saveCapturedImageElement(imgEl, offsetMs = 0) {
     const folderObj = FOLDERS.find(f => f.id === currentFolderId);
     const partida = document.getElementById('partidaSelect').value;
     const subzona = folderObj.category === 'niveles' ? currentSubzona : '';
     const nota = document.getElementById('notaInput').value.trim();
     const stamp = document.getElementById('stampToggle').checked;
+    const ts = Date.now() + offsetMs;
+    const dateStr = formatDateTime(ts);
 
+    const blob = await processImageSource(imgEl, {
+      folderLabel: folderObj.label,
+      subzona,
+      partida,
+      team: currentTeam,
+      status: currentStatus,
+      nota,
+      dateStr,
+      stamp
+    });
+
+    const cleanPartida = partida.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]+/g, '_').replace(/^_|_$/g, '');
+    const cleanSub = subzona ? '_' + subzona.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '') : '';
+    const filename = `${folderObj.id}${cleanSub}_${currentTeam}_${cleanPartida}_${formatFileTimestamp(ts)}.jpg`;
+
+    const photoRecord = {
+      id: `photo_${ts}_${Math.random().toString(36).slice(2, 7)}`,
+      category: folderObj.category,
+      folderId: folderObj.id,
+      folderLabel: folderObj.label,
+      subzona,
+      partida,
+      team: currentTeam,
+      status: currentStatus,
+      nota,
+      timestamp: ts,
+      dateStr,
+      filename,
+      blob
+    };
+
+    await savePhotoToDB(photoRecord);
+    return folderObj;
+  }
+
+  async function handleFilesSelected(fileList) {
+    if (!fileList || fileList.length === 0) return;
     let savedCount = 0;
+    let folderObj = null;
     for (const file of fileList) {
-      const ts = Date.now() + savedCount;
-      const dateStr = formatDateTime(ts);
-      const blob = await processImageFile(file, {
-        folderLabel: folderObj.label,
-        subzona,
-        partida,
-        nota,
-        dateStr,
-        stamp
-      });
-
-      const cleanPartida = partida.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]+/g, '_').replace(/^_|_$/g, '');
-      const cleanSub = subzona ? '_' + subzona.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '') : '';
-      const filename = `${folderObj.id}${cleanSub}_${cleanPartida}_${formatFileTimestamp(ts)}.jpg`;
-
-      const photoRecord = {
-        id: `photo_${ts}_${Math.random().toString(36).slice(2, 7)}`,
-        category: folderObj.category,
-        folderId: folderObj.id,
-        folderLabel: folderObj.label,
-        subzona,
-        partida,
-        nota,
-        timestamp: ts,
-        dateStr,
-        filename,
-        blob
-      };
-
-      await savePhotoToDB(photoRecord);
+      const img = await loadImageFromFile(file);
+      folderObj = await saveCapturedImageElement(img, savedCount);
       savedCount++;
     }
-
     viewAllMode = false;
     await refreshUI();
     showToast(`✅ ${savedCount} foto(s) en ${folderObj.label}`);
@@ -1128,12 +1393,10 @@
     document.getElementById('countCatOtros').textContent = `${countsByCat.otros} foto${countsByCat.otros === 1 ? '' : 's'}`;
     document.getElementById('totalCounter').textContent = `${allPhotos.length} total`;
 
-    // Activar pestaña de categoría
     document.querySelectorAll('.zone-tab').forEach(tab => {
       tab.classList.toggle('active', tab.dataset.category === currentCategory);
     });
 
-    // Filtrar carpetas de la categoría activa
     const catFolders = FOLDERS.filter(f => f.category === currentCategory);
     if (!catFolders.some(f => f.id === currentFolderId)) {
       currentFolderId = catFolders[0].id;
@@ -1163,7 +1426,6 @@
       });
     });
 
-    // Mostrar/Ocultar sub-zonas de Apartamentos solo en Niveles 1-21
     const subzonaSec = document.getElementById('subzonaSection');
     const partidaLabel = document.getElementById('partidaLabel');
     if (currentCategory === 'niveles') {
@@ -1176,7 +1438,6 @@
         : '2. Tipo de Registro / Detalle';
     }
 
-    // Actualizar opciones de Partida según categoría
     const partidaSelect = document.getElementById('partidaSelect');
     const prevPartida = partidaSelect.value;
     const options = PARTIDAS_BY_CATEGORY[currentCategory] || [];
@@ -1189,14 +1450,65 @@
     document.getElementById('folderBadge').textContent = `${currentCount} foto${currentCount === 1 ? '' : 's'} aquí`;
   }
 
+  function renderMatrix() {
+    const table = document.getElementById('towerMatrixTable');
+    const cols = ['Pasillo', 'Apto 1', 'Apto 2', 'Apto 3', 'Apto 4', 'Apto 5', 'Apto 6', 'Apto 7', 'Apto 8'];
+    let html = `<thead><tr><th>Nivel</th>${cols.map(c => `<th>${c.replace('Apto ', 'A')}</th>`).join('')}</tr></thead><tbody>`;
+
+    for (let n = 21; n >= 1; n--) {
+      const lvlId = `Nivel_${String(n).padStart(2, '0')}`;
+      const lvlPhotos = allPhotos.filter(p => p.folderId === lvlId);
+      html += `<tr><td class="matrix-lvl" data-jump-lvl="${lvlId}">N${n}</td>`;
+
+      for (const col of cols) {
+        const matches = lvlPhotos.filter(p => {
+          if (col === 'Pasillo') return p.subzona === 'Pasillo / Áreas Comunes' || p.subzona === 'Ducto / Cuarto Eléctrico';
+          return p.subzona === col;
+        });
+        const hasObs = matches.some(m => m.status === 'Observación');
+        const cls = hasObs ? 'cell-obs' : (matches.length > 0 ? 'cell-has' : 'cell-empty');
+        const subTarget = col === 'Pasillo' ? 'Pasillo / Áreas Comunes' : col;
+        html += `<td class="${cls}" data-jump-lvl="${lvlId}" data-jump-sub="${subTarget}">${matches.length || '·'}</td>`;
+      }
+      html += `</tr>`;
+    }
+    html += `</tbody>`;
+    table.innerHTML = html;
+
+    table.querySelectorAll('[data-jump-lvl]').forEach(cell => {
+      cell.addEventListener('click', () => {
+        currentCategory = 'niveles';
+        currentFolderId = cell.dataset.jumpLvl;
+        if (cell.dataset.jumpSub) {
+          currentSubzona = cell.dataset.jumpSub;
+          document.getElementById('selectedSubzonaLabel').textContent = currentSubzona;
+          document.querySelectorAll('#aptoButtons .apto-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.subzona === currentSubzona);
+          });
+        }
+        viewAllMode = false;
+        refreshUI();
+        showToast(`📍 ${FOLDERS.find(f => f.id === currentFolderId).label}${cell.dataset.jumpSub ? ' — ' + cell.dataset.jumpSub : ''}`);
+      });
+    });
+  }
+
   function renderGallery() {
     const grid = document.getElementById('photoGrid');
     const titleEl = document.getElementById('currentFolderTitle');
     const folderObj = FOLDERS.find(f => f.id === currentFolderId);
 
-    const filtered = viewAllMode
-      ? [...allPhotos].sort((a, b) => b.timestamp - a.timestamp)
-      : allPhotos.filter(p => p.folderId === currentFolderId).sort((a, b) => b.timestamp - a.timestamp);
+    let filtered = viewAllMode
+      ? [...allPhotos]
+      : allPhotos.filter(p => p.folderId === currentFolderId);
+
+    if (galleryFilter === 'OBS') {
+      filtered = filtered.filter(p => p.status === 'Observación');
+    } else if (['LUX', 'ENG', 'SEMAT'].includes(galleryFilter)) {
+      filtered = filtered.filter(p => (p.team || 'LUX') === galleryFilter);
+    }
+
+    filtered.sort((a, b) => b.timestamp - a.timestamp);
 
     titleEl.textContent = viewAllMode
       ? `🗂️ Todo el Proyecto (${filtered.length})`
@@ -1212,8 +1524,8 @@
       grid.innerHTML = `
         <div class="empty-state">
           <div style="font-size: 30px;">📸</div>
-          <strong>Sin fotos en ${folderObj.label}</strong>
-          <p>Toca <b>"Tomar Foto"</b> para capturar evidencia y guardarla directo en esta carpeta.</p>
+          <strong>Sin registros con este filtro</strong>
+          <p>Usa <b>"📷 Foto"</b> o <b>"⚡ Ráfaga"</b> para guardar evidencia directa aquí.</p>
         </div>
       `;
       return;
@@ -1222,32 +1534,38 @@
     grid.innerHTML = '';
     for (const p of filtered) {
       const url = URL.createObjectURL(p.blob);
+      const isObs = p.status === 'Observación';
       const badgeText = viewAllMode
         ? `${p.folderLabel}${p.subzona ? ' • ' + p.subzona : ''}`
         : (p.subzona || p.folderLabel);
 
       const card = document.createElement('div');
-      card.className = 'photo-card';
+      card.className = `photo-card ${isObs ? 'is-obs' : ''}`;
       card.innerHTML = `
         <div class="photo-thumb-wrap">
           <img src="${url}" alt="${p.partida}" loading="lazy" />
           <span class="photo-badge">${badgeText}</span>
+          <span class="photo-tag-bottom ${isObs ? 'obs' : ''}">${isObs ? '⚠️ PENDIENTE' : (p.team || 'LUX')}</span>
         </div>
         <div class="photo-meta">
           <div>
             <div class="partida">${p.partida}</div>
-            <div class="sub">${p.dateStr}</div>
+            <div class="sub">${p.team || 'LUX'} • ${p.dateStr}</div>
             ${p.nota ? `<div class="sub" style="color:#e2e8f0; margin-top:2px;">"${p.nota}"</div>` : ''}
           </div>
           <div class="photo-actions no-print">
-            <span class="sub" style="font-size:10px;">JPG</span>
-            <button type="button" class="btn btn-sm btn-danger" style="padding:3px 7px; font-size:10px;">Borrar</button>
+            <button type="button" class="btn btn-sm btn-outline btn-edit-card" style="padding:3px 7px; font-size:10px;">✏️ Marcar</button>
+            <button type="button" class="btn btn-sm btn-danger btn-del-card" style="padding:3px 7px; font-size:10px;">Borrar</button>
           </div>
         </div>
       `;
 
       card.querySelector('.photo-thumb-wrap').addEventListener('click', () => openModal(p, url));
-      card.querySelector('.btn-danger').addEventListener('click', async (e) => {
+      card.querySelector('.btn-edit-card').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openDrawEditor(p, url);
+      });
+      card.querySelector('.btn-del-card').addEventListener('click', async (e) => {
         e.stopPropagation();
         if (confirm('¿Eliminar esta fotografía?')) {
           await deletePhotoFromDB(p.id);
@@ -1265,30 +1583,182 @@
     document.getElementById('modalImg').src = url;
     const sub = photo.subzona ? ` (${photo.subzona})` : '';
     document.getElementById('modalTitle').textContent = `${photo.folderLabel}${sub} — ${photo.partida}`;
-    document.getElementById('modalSubtitle').textContent = `${photo.dateStr}${photo.nota ? ' | ' + photo.nota : ''}`;
+    document.getElementById('modalSubtitle').textContent = `[${photo.team || 'LUX'} • ${photo.status || 'Avance'}] ${photo.dateStr}${photo.nota ? ' | ' + photo.nota : ''}`;
     const dl = document.getElementById('btnDownloadSingle');
     dl.href = url;
     dl.download = photo.filename;
     document.getElementById('previewModal').classList.add('open');
   }
 
+  // =========================================================
+  // EDITOR DE DIBUJO / SEÑALIZACIÓN CON EL DEDO
+  // =========================================================
+  let editingPhotoRecord = null;
+  let drawBaseImg = null;
+  let drawColor = '#ef4444';
+  let isDrawing = false;
+
+  function openDrawEditor(photoRecord, imgUrl) {
+    editingPhotoRecord = photoRecord;
+    document.getElementById('previewModal').classList.remove('open');
+    const modal = document.getElementById('drawModal');
+    const canvas = document.getElementById('drawCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const img = new Image();
+    img.onload = () => {
+      drawBaseImg = img;
+      canvas.width = img.width;
+      canvas.height = img.height;
+      ctx.drawImage(img, 0, 0);
+      modal.classList.add('open');
+    };
+    img.src = imgUrl;
+  }
+
+  (function setupDrawCanvas() {
+    const canvas = document.getElementById('drawCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function start(e) {
+      e.preventDefault();
+      isDrawing = true;
+      const pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+      ctx.strokeStyle = drawColor;
+      ctx.lineWidth = Math.max(6, Math.round(canvas.width * 0.008));
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+    }
+
+    function move(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    }
+
+    function end() {
+      isDrawing = false;
+    }
+
+    canvas.addEventListener('mousedown', start);
+    canvas.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', end);
+    canvas.addEventListener('touchstart', start, { passive: false });
+    canvas.addEventListener('touchmove', move, { passive: false });
+    canvas.addEventListener('touchend', end);
+
+    document.querySelectorAll('#drawModal [data-color]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        drawColor = btn.dataset.color;
+        showToast('Color seleccionado');
+      });
+    });
+
+    document.getElementById('btnClearDraw').addEventListener('click', () => {
+      if (drawBaseImg) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(drawBaseImg, 0, 0);
+      }
+    });
+
+    document.getElementById('btnCancelDraw').addEventListener('click', () => {
+      document.getElementById('drawModal').classList.remove('open');
+    });
+
+    document.getElementById('btnSaveDraw').addEventListener('click', () => {
+      if (!editingPhotoRecord) return;
+      canvas.toBlob(async (newBlob) => {
+        if (newBlob) {
+          editingPhotoRecord.blob = newBlob;
+          await savePhotoToDB(editingPhotoRecord);
+          document.getElementById('drawModal').classList.remove('open');
+          await refreshUI();
+          showToast('✅ Marca guardada en la foto');
+        }
+      }, 'image/jpeg', 0.88);
+    });
+  })();
+
+  // =========================================================
+  // CÁMARA CONTINUA (MODO RÁFAGA EN OBRA)
+  // =========================================================
+  async function openBurstCamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      alert('Tu navegador no permite cámara continua aquí; usa el botón "📷 Foto".');
+      return;
+    }
+    try {
+      burstStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1600 }, height: { ideal: 1200 } },
+        audio: false
+      });
+      const video = document.getElementById('burstVideo');
+      video.srcObject = burstStream;
+      burstCount = 0;
+
+      const folderObj = FOLDERS.find(f => f.id === currentFolderId);
+      const sub = folderObj.category === 'niveles' ? ` — ${currentSubzona}` : '';
+      document.getElementById('burstTargetLabel').textContent = `${folderObj.label}${sub}`;
+      document.getElementById('burstPartidaLabel').textContent = `[${currentTeam}] ${document.getElementById('partidaSelect').value}`;
+      document.getElementById('burstSessionCount').textContent = '0 tomadas';
+      document.getElementById('burstModal').classList.add('open');
+    } catch (err) {
+      alert('No se pudo abrir la cámara continua (revisa permisos de cámara). Usa el botón "📷 Foto".');
+    }
+  }
+
+  function closeBurstCamera() {
+    if (burstStream) {
+      burstStream.getTracks().forEach(t => t.stop());
+      burstStream = null;
+    }
+    document.getElementById('burstModal').classList.remove('open');
+    refreshUI();
+  }
+
+  document.getElementById('btnOpenBurst').addEventListener('click', openBurstCamera);
+  document.getElementById('btnCloseBurst').addEventListener('click', closeBurstCamera);
+
+  document.getElementById('btnTakeBurstShot').addEventListener('click', async () => {
+    const video = document.getElementById('burstVideo');
+    if (!video || video.readyState < 2) return;
+    await saveCapturedImageElement(video, burstCount);
+    burstCount++;
+    document.getElementById('burstSessionCount').textContent = `${burstCount} tomada${burstCount === 1 ? '' : 's'}`;
+    showToast(`📸 Foto #${burstCount} guardada`);
+  });
+
   async function refreshUI() {
     allPhotos = await getAllPhotosFromDB();
     renderControls();
+    renderMatrix();
     renderGallery();
   }
 
-  // Exportar ZIP organizado en carpetas reales: Sotanos / Niveles / Otros
   async function exportZip() {
     if (allPhotos.length === 0) {
       alert('Aún no hay fotos guardadas para exportar.');
       return;
     }
     if (typeof JSZip === 'undefined') {
-      alert('Para generar el ZIP necesitas conexión a internet la primera vez para cargar el compresor, o usa PDF / descarga individual.');
+      alert('Necesitas conexión a internet la primera vez para cargar el compresor ZIP, o usa PDF / descarga individual.');
       return;
     }
-    showToast('⏳ Generando carpetas ZIP...');
+    showToast('⏳ Generando ZIP por carpetas...');
     const zip = new JSZip();
     const root = zip.folder('Portal_Alcala_Evidencia_Obra');
 
@@ -1316,13 +1786,15 @@
   }
 
   function buildCsvString() {
-    const headers = ['Area_General', 'Carpeta_Nivel', 'Ubicacion_Apto', 'Partida_Electrica', 'Fecha_Hora', 'Nota', 'Ruta_Archivo'];
+    const headers = ['Area_General', 'Carpeta_Nivel', 'Ubicacion_Apto', 'Cuadrilla', 'Estado', 'Partida_Electrica', 'Fecha_Hora', 'Nota', 'Ruta_Archivo'];
     const rows = allPhotos
       .sort((a, b) => a.folderId.localeCompare(b.folderId) || a.timestamp - b.timestamp)
       .map(p => [
         p.category.toUpperCase(),
         p.folderLabel,
         p.subzona || 'General',
+        p.team || 'LUX',
+        p.status || 'Avance',
         p.partida,
         p.dateStr,
         `"${(p.nota || '').replace(/"/g, '""')}"`,
@@ -1345,7 +1817,7 @@
     showToast('✅ Bitácora CSV descargada');
   }
 
-  // Eventos de UI
+  // Eventos UI
   document.querySelectorAll('.zone-tab').forEach(tab => {
     tab.addEventListener('click', () => {
       currentCategory = tab.dataset.category;
@@ -1367,6 +1839,38 @@
       currentSubzona = btn.dataset.subzona;
       document.getElementById('selectedSubzonaLabel').textContent = currentSubzona;
     });
+  });
+
+  document.querySelectorAll('#teamGroup .mini-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#teamGroup .mini-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentTeam = btn.dataset.team;
+    });
+  });
+
+  document.querySelectorAll('#statusGroup .mini-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#statusGroup .mini-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentStatus = btn.dataset.status;
+    });
+  });
+
+  document.querySelectorAll('#galleryFilters .chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#galleryFilters .chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      galleryFilter = btn.dataset.gfilter;
+      renderGallery();
+    });
+  });
+
+  document.getElementById('btnToggleMatrix').addEventListener('click', () => {
+    const box = document.getElementById('matrixContainer');
+    const isHidden = box.style.display === 'none';
+    box.style.display = isHidden ? 'block' : 'none';
+    document.getElementById('btnToggleMatrix').textContent = isHidden ? 'Ocultar Mapa' : 'Mostrar Mapa';
   });
 
   document.getElementById('btnOpenCamera').addEventListener('click', () => {
@@ -1403,6 +1907,13 @@
     document.getElementById('previewModal').classList.remove('open');
   });
 
+  document.getElementById('btnAnnotatePhoto').addEventListener('click', () => {
+    const photo = allPhotos.find(p => p.id === activeModalPhotoId);
+    if (photo) {
+      openDrawEditor(photo, URL.createObjectURL(photo.blob));
+    }
+  });
+
   document.getElementById('btnDeleteModal').addEventListener('click', async () => {
     if (!activeModalPhotoId) return;
     if (confirm('¿Eliminar esta foto?')) {
@@ -1417,7 +1928,11 @@
   document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
   document.getElementById('btnPrintPdf').addEventListener('click', () => window.print());
 
-  // Inicialización
+  // Render inmediato
+  renderControls();
+  renderMatrix();
+  renderGallery();
+
   initDB().then(refreshUI).catch(err => {
     console.error(err);
     alert('Error al iniciar almacenamiento local en este navegador.');
