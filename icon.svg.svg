@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0f172a" />
+  <rect x="40" y="40" width="432" height="432" rx="76" fill="none" stroke="#f59e0b" stroke-width="22" />
+  <text x="256" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="145" fill="#f59e0b">LUX</text>
+  <text x="256" y="346" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="46" fill="#f8fafc">PORTAL ALCALÁ</text>
+</svg>
