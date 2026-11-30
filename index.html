@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Portal Alcalá" />
+  <title>Control de Obra - Portal Alcalá | LUX Ingenieros</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --primary: #f59e0b;
+      --primary-dark: #d97706;
+      --accent: #38bdf8;
+      --success: #10b981;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-title p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stats-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .level-selector-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    .level-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 0 2px;
+      scrollbar-width: none;
+    }
+    .level-chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .chip .count {
+      background: rgba(15, 23, 42, 0.25);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .chip:not(.active) .count {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .capture-actions {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-camera {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #0f172a;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-gallery {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid #475569;
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #052e16;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .gallery-header h2 {
+      margin: 0;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 10px;
+    }
+
+    .photo-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-thumb-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #020617;
+      cursor: pointer;
+    }
+
+    .photo-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .photo-meta {
+      padding: 8px 10px;
+      font-size: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .photo-meta .partida {
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .photo-meta .sub {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .photo-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px solid #1e293b;
+      margin-top: 4px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    .empty-state p {
+      margin: 6px 0 0;
+      font-size: 13px;
+    }
+
+    /* Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      z-index: 60;
+    }
+
+    .bottom-bar .btn {
+      flex: 1;
+      max-width: 240px;
+      padding: 11px 10px;
+      font-size: 13px;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      z-index: 100;
+      padding: 16px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .modal-img {
+      width: 100%;
+      max-height: 65vh;
+      object-fit: contain;
+      background: #000;
+      display: block;
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--success);
+      color: #052e16;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      z-index: 200;
+      display: none;
+    }
+
+    /* Print Styles */
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      header, .capture-card, .bottom-bar, .no-print { display: none !important; }
+      .card { border: none; background: #fff; padding: 0; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .photo-card { border: 1px solid #cbd5e1; background: #fff; break-inside: avoid; }
+      .photo-meta .partida { color: #0f172a; }
+      .photo-meta .sub { color: #475569; }
+      .print-header { display: block !important; margin-bottom: 16px; border-bottom: 2px solid #0f172a; padding-bottom: 8px; }
+    }
+    .print-header { display: none; }
+  </style>
+</head>
+<body>
+
+<div id="toast" class="toast">Foto guardada en nivel</div>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-badge">LUX</div>
+      <div class="brand-title">
+        <h1>Portal Alcalá — Control Fotográfico</h1>
+        <p>Instalaciones Eléctricas Verticales (21 Niveles)</p>
+      </div>
+    </div>
+    <div class="stats-pill" id="totalCounter">0 fotos</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="print-header">
+    <h2 style="margin:0;">Reporte Fotográfico de Obra — Proyecto Portal Alcalá</h2>
+    <p style="margin:4px 0 0; font-size:13px;" id="printSubtitle">LUX Ingenieros</p>
+  </div>
+
+  <!-- Selector de Carpeta / Nivel y Captura -->
+  <div class="card capture-card">
+    <div class="section-label">
+      <span>1. Carpeta Activa (Nivel de Torre)</span>
+      <span id="folderBadge" style="color: var(--primary);">0 fotos en carpeta</span>
+    </div>
+
+    <div class="level-selector-row">
+      <select id="levelSelect"></select>
+    </div>
+
+    <div class="level-chips" id="levelChips"></div>
+
+    <div style="margin-top: 14px;" class="section-label">
+      <span>2. Etiquetado Rápido (Opcional)</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="field-group">
+        <label for="partidaSelect">Partida Eléctrica</label>
+        <select id="partidaSelect">
+          <option value="Canalizado en Losa">Canalizado en Losa</option>
+          <option value="Canalizado A/C en Losa">Canalizado A/C en Losa</option>
+          <option value="Canalizado en Divisiones">Canalizado en Divisiones</option>
+          <option value="Canalizado Pasillos">Canalizado Pasillos</option>
+          <option value="Ducto Eléctrico / Cuarto Eléctrico">Ducto Eléctrico / Cuarto Eléctrico</option>
+          <option value="Acometida / Tableros Aptos">Acometida / Tableros Aptos</option>
+          <option value="Alambrado CCA #12 / #10">Alambrado CCA #12 / #10</option>
+          <option value="Teléfono / Datos / Especiales">Teléfono / Datos / Especiales</option>
+          <option value="Inspección / Observación">Inspección / Observación</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="zonaSelect">Apartamento / Zona</label>
+        <select id="zonaSelect">
+          <option value="General del Nivel">General del Nivel</option>
+          <option value="Apto 1">Apartamento 1</option>
+          <option value="Apto 2">Apartamento 2</option>
+          <option value="Apto 3">Apartamento 3</option>
+          <option value="Apto 4">Apartamento 4</option>
+          <option value="Apto 5">Apartamento 5</option>
+          <option value="Apto 6">Apartamento 6</option>
+          <option value="Apto 7">Apartamento 7</option>
+          <option value="Apto 8">Apartamento 8</option>
+          <option value="Pasillo / Circulación">Pasillo / Circulación</option>
+          <option value="Cuarto Eléctrico / Ducto">Cuarto Eléctrico / Ducto</option>
+          <option value="Área Condensadoras">Área Condensadoras</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label for="notaInput">Nota o detalle en sitio</label>
+      <input type="text" id="notaInput" placeholder="Ej. Tubería 1 1/4'' hacia tablero, avance 80%..." />
+    </div>
+
+    <div class="toggle-row">
+      <span>Estampar sello (Nivel, Partida y Fecha) en la foto</span>
+      <input type="checkbox" id="stampToggle" checked style="width:18px; height:18px; accent-color: var(--primary);" />
+    </div>
+
+    <!-- Inputs ocultos para cámara y galería -->
+    <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" />
+    <input type="file" id="galleryInput" accept="image/*" multiple style="display:none;" />
+
+    <div class="capture-actions">
+      <button type="button" class="btn btn-camera" id="btnOpenCamera">
+        📷 Tomar Foto al Nivel
+      </button>
+      <button type="button" class="btn btn-gallery" id="btnOpenGallery">
+        🖼️ Subir
+      </button>
+    </div>
+  </div>
+
+  <!-- Vista de Carpeta del Nivel -->
+  <div class="card">
+    <div class="gallery-header">
+      <h2 id="currentFolderTitle">📁 Nivel 1</h2>
+      <div class="no-print" style="display:flex; gap:6px;">
+        <button type="button" class="btn btn-sm btn-outline" id="btnFilterAll">Ver Todos</button>
+        <button type="button" class="btn btn-sm btn-danger" id="btnClearLevel">Vaciar Nivel</button>
+      </div>
+    </div>
+
+    <div id="photoGrid" class="photo-grid"></div>
+  </div>
+</div>
+
+<!-- Barra Inferior de Exportación -->
+<div class="bottom-bar no-print">
+  <button type="button" class="btn btn-success" id="btnExportZip">
+    📦 Descargar ZIP por Niveles
+  </button>
+  <button type="button" class="btn btn-outline" id="btnExportCsv">
+    📊 Bitácora CSV
+  </button>
+  <button type="button" class="btn btn-outline" id="btnPrintPdf">
+    🖨️ PDF
+  </button>
+</div>
+
+<!-- Modal Vista Previa -->
+<div id="previewModal" class="modal no-print">
+  <div class="modal-content">
+    <img id="modalImg" class="modal-img" src="" alt="Vista previa" />
+    <div class="modal-body">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+        <div>
+          <strong id="modalTitle" style="font-size:15px; display:block;"></strong>
+          <span id="modalSubtitle" style="font-size:12px; color:var(--muted);"></span>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline" id="btnCloseModal">Cerrar</button>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+        <a id="btnDownloadSingle" class="btn btn-sm btn-camera" download="foto.jpg">Descargar Foto</a>
+        <button type="button" class="btn btn-sm btn-danger" id="btnDeleteModal">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const LEVELS = [
+    { id: 'Sotano_Cuarto_Electrico', label: 'Sótano / Cuarto Eléctrico' },
+    ...Array.from({ length: 21 }, (_, i) => ({
+      id: `Nivel_${String(i + 1).padStart(2, '0')}`,
+      label: `Nivel ${i + 1}`
+    })),
+    { id: 'Azotea', label: 'Azotea' }
+  ];
+
+  const DB_NAME = 'PortalAlcalaObraDB';
+  const DB_VERSION = 1;
+  const STORE_NAME = 'photos';
+
+  let db;
+  let allPhotos = [];
+  let currentLevelId = 'Nivel_01';
+  let viewAllMode = false;
+  let activeModalPhotoId = null;
+
+  // Inicializar IndexedDB
+  function initDB() {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open(DB_NAME, DB_VERSION);
+      request.onupgradeneeded = (e) => {
+        const database = e.target.result;
+        if (!database.objectStoreNames.contains(STORE_NAME)) {
+          const store = database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          store.createIndex('levelId', 'levelId', { unique: false });
+        }
+      };
+      request.onsuccess = (e) => {
+        db = e.target.result;
+        resolve(db);
+      };
+      request.onerror = (e) => reject(e.target.error);
+    });
+  }
+
+  function getAllPhotosFromDB() {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function savePhotoToDB(photoObj) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.put(photoObj);
+      req.onsuccess = () => resolve();
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function deletePhotoFromDB(id) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.delete(id);
+      req.onsuccess = () => resolve();
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2400);
+  }
+
+  function formatDateTime(ts) {
+    const d = new Date(ts);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function formatFileTimestamp(ts) {
+    const d = new Date(ts);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+  }
+
+  // Procesar imagen, redimensionar suavemente para rendimiento y estampar sello técnico
+  function processImageFile(file, meta) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const MAX_DIM = 1600;
+          let w = img.width;
+          let h = img.height;
+          if (w > MAX_DIM || h > MAX_DIM) {
+            if (w > h) {
+              h = Math.round((h * MAX_DIM) / w);
+              w = MAX_DIM;
+            } else {
+              w = Math.round((w * MAX_DIM) / h);
+              h = MAX_DIM;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          if (meta.stamp) {
+            const barH = Math.max(54, Math.round(h * 0.075));
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+            ctx.fillRect(0, h - barH, w, barH);
+
+            ctx.fillStyle = '#f59e0b';
+            ctx.fillRect(0, h - barH, 8, barH);
+
+            const fontSizeMain = Math.max(15, Math.round(barH * 0.34));
+            const fontSizeSub = Math.max(12, Math.round(barH * 0.26));
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = `bold ${fontSizeMain}px sans-serif`;
+            const line1 = `PORTAL ALCALÁ | ${meta.levelLabel.toUpperCase()} — ${meta.zona}`;
+            ctx.fillText(line1, 18, h - barH + fontSizeMain + 6);
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = `${fontSizeSub}px sans-serif`;
+            const line2 = `${meta.partida}  •  ${meta.dateStr}${meta.nota ? '  •  ' + meta.nota : ''}`;
+            ctx.fillText(line2, 18, h - 10);
+          }
+
+          canvas.toBlob((blob) => {
+            if (blob) resolve(blob);
+            else reject(new Error('Error al generar imagen'));
+          }, 'image/jpeg', 0.85);
+        };
+        img.onerror = reject;
+        img.src = ev.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleFilesSelected(fileList) {
+    if (!fileList || fileList.length === 0) return;
+    const levelObj = LEVELS.find(l => l.id === currentLevelId);
+    const partida = document.getElementById('partidaSelect').value;
+    const zona = document.getElementById('zonaSelect').value;
+    const nota = document.getElementById('notaInput').value.trim();
+    const stamp = document.getElementById('stampToggle').checked;
+
+    let savedCount = 0;
+    for (const file of fileList) {
+      const ts = Date.now() + savedCount;
+      const dateStr = formatDateTime(ts);
+      const blob = await processImageFile(file, {
+        levelLabel: levelObj.label,
+        partida,
+        zona,
+        nota,
+        dateStr,
+        stamp
+      });
+
+      const cleanPartida = partida.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]+/g, '_').replace(/^_|_$/g, '');
+      const cleanZona = zona.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+      const filename = `${levelObj.id}_${cleanZona}_${cleanPartida}_${formatFileTimestamp(ts)}.jpg`;
+
+      const photoRecord = {
+        id: `photo_${ts}_${Math.random().toString(36).slice(2, 7)}`,
+        levelId: levelObj.id,
+        levelLabel: levelObj.label,
+        partida,
+        zona,
+        nota,
+        timestamp: ts,
+        dateStr,
+        filename,
+        blob
+      };
+
+      await savePhotoToDB(photoRecord);
+      savedCount++;
+    }
+
+    viewAllMode = false;
+    await refreshUI();
+    showToast(`✅ ${savedCount} foto(s) guardada(s) en ${levelObj.label}`);
+  }
+
+  function renderSelectors() {
+    const select = document.getElementById('levelSelect');
+    const chips = document.getElementById('levelChips');
+
+    const counts = {};
+    for (const p of allPhotos) {
+      counts[p.levelId] = (counts[p.levelId] || 0) + 1;
+    }
+
+    select.innerHTML = LEVELS.map(l => {
+      const c = counts[l.id] || 0;
+      return `<option value="${l.id}" ${l.id === currentLevelId ? 'selected' : ''}>📁 ${l.label} (${c} fotos)</option>`;
+    }).join('');
+
+    chips.innerHTML = LEVELS.map(l => {
+      const c = counts[l.id] || 0;
+      const active = !viewAllMode && l.id === currentLevelId ? 'active' : '';
+      return `<button type="button" class="chip ${active}" data-level="${l.id}">
+        <span>${l.label.replace('Sótano / Cuarto Eléctrico', 'Sótano/CE')}</span>
+        <span class="count">${c}</span>
+      </button>`;
+    }).join('');
+
+    chips.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLevelId = btn.dataset.level;
+        viewAllMode = false;
+        refreshUI();
+      });
+    });
+
+    const currentCount = counts[currentLevelId] || 0;
+    document.getElementById('folderBadge').textContent = `${currentCount} foto${currentCount === 1 ? '' : 's'} en carpeta`;
+    document.getElementById('totalCounter').textContent = `${allPhotos.length} total`;
+  }
+
+  function renderGallery() {
+    const grid = document.getElementById('photoGrid');
+    const titleEl = document.getElementById('currentFolderTitle');
+    const levelObj = LEVELS.find(l => l.id === currentLevelId);
+
+    const filtered = viewAllMode
+      ? [...allPhotos].sort((a, b) => b.timestamp - a.timestamp)
+      : allPhotos.filter(p => p.levelId === currentLevelId).sort((a, b) => b.timestamp - a.timestamp);
+
+    titleEl.textContent = viewAllMode
+      ? `🗂️ Todas las Carpetas (${filtered.length})`
+      : `📁 ${levelObj.label} (${filtered.length})`;
+
+    document.getElementById('printSubtitle').textContent = viewAllMode
+      ? `LUX Ingenieros — Consolidado General (${filtered.length} evidencias)`
+      : `LUX Ingenieros — Carpeta: ${levelObj.label} (${filtered.length} evidencias)`;
+
+    document.getElementById('btnFilterAll').textContent = viewAllMode ? 'Solo Nivel Actual' : 'Ver Todos';
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <div style="font-size: 32px;">📸</div>
+          <strong>Carpeta vacía en ${levelObj.label}</strong>
+          <p>Presiona <b>"Tomar Foto al Nivel"</b> para capturar evidencia y guardarla aquí automáticamente.</p>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = '';
+    for (const p of filtered) {
+      const url = URL.createObjectURL(p.blob);
+      const card = document.createElement('div');
+      card.className = 'photo-card';
+      card.innerHTML = `
+        <div class="photo-thumb-wrap">
+          <img src="${url}" alt="${p.partida}" loading="lazy" />
+          <span class="photo-badge">${viewAllMode ? p.levelLabel : p.zona}</span>
+        </div>
+        <div class="photo-meta">
+          <div>
+            <div class="partida">${p.partida}</div>
+            <div class="sub">${viewAllMode ? p.zona + ' • ' : ''}${p.dateStr}</div>
+            ${p.nota ? `<div class="sub" style="color:#e2e8f0; margin-top:2px;">"${p.nota}"</div>` : ''}
+          </div>
+          <div class="photo-actions no-print">
+            <span class="sub" style="font-size:10px;">JPG</span>
+            <button type="button" class="btn btn-sm btn-danger" style="padding:3px 8px; font-size:11px;">Borrar</button>
+          </div>
+        </div>
+      `;
+
+      card.querySelector('.photo-thumb-wrap').addEventListener('click', () => openModal(p, url));
+      card.querySelector('.btn-danger').addEventListener('click', async (e) => {
+        e.stopPropagation();
+        if (confirm('¿Eliminar esta fotografía?')) {
+          await deletePhotoFromDB(p.id);
+          await refreshUI();
+          showToast('🗑️ Foto eliminada');
+        }
+      });
+
+      grid.appendChild(card);
+    }
+  }
+
+  function openModal(photo, url) {
+    activeModalPhotoId = photo.id;
+    document.getElementById('modalImg').src = url;
+    document.getElementById('modalTitle').textContent = `${photo.levelLabel} — ${photo.partida} (${photo.zona})`;
+    document.getElementById('modalSubtitle').textContent = `${photo.dateStr}${photo.nota ? ' | ' + photo.nota : ''}`;
+    const dl = document.getElementById('btnDownloadSingle');
+    dl.href = url;
+    dl.download = photo.filename;
+    document.getElementById('previewModal').classList.add('open');
+  }
+
+  async function refreshUI() {
+    allPhotos = await getAllPhotosFromDB();
+    renderSelectors();
+    renderGallery();
+  }
+
+  // Exportar ZIP organizado en carpetas por nivel
+  async function exportZip() {
+    if (allPhotos.length === 0) {
+      alert('Aún no hay fotos guardadas para exportar.');
+      return;
+    }
+    if (typeof JSZip === 'undefined') {
+      alert('Para descargar en ZIP necesitas conexión a internet la primera vez para cargar el compresor, o usa la opción PDF / descarga individual.');
+      return;
+    }
+    showToast('⏳ Generando carpetas ZIP...');
+    const zip = new JSZip();
+    const root = zip.folder('Portal_Alcala_Evidencia_Obra');
+
+    for (const p of allPhotos) {
+      const levelFolder = root.folder(p.levelId);
+      levelFolder.file(p.filename, p.blob);
+    }
+
+    // Agregar bitácora CSV dentro del ZIP
+    const csvContent = buildCsvString();
+    root.file('Bitacora_Fotografica_Portal_Alcala.csv', '﻿' + csvContent);
+
+    const content = await zip.generateAsync({ type: 'blob' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(content);
+    a.download = `Portal_Alcala_Fotos_Por_Nivel_${formatFileTimestamp(Date.now()).slice(0, 8)}.zip`;
+    a.click();
+    showToast('✅ ZIP descargado con carpetas por nivel');
+  }
+
+  function buildCsvString() {
+    const headers = ['Nivel', 'Zona_Apto', 'Partida_Electrica', 'Fecha_Hora', 'Nota', 'Archivo'];
+    const rows = allPhotos
+      .sort((a, b) => a.levelId.localeCompare(b.levelId) || a.timestamp - b.timestamp)
+      .map(p => [
+        p.levelLabel,
+        p.zona,
+        p.partida,
+        p.dateStr,
+        `"${(p.nota || '').replace(/"/g, '""')}"`,
+        `${p.levelId}/${p.filename}`
+      ].join(','));
+    return [headers.join(','), ...rows].join('\n');
+  }
+
+  function exportCsv() {
+    if (allPhotos.length === 0) {
+      alert('No hay registros para exportar.');
+      return;
+    }
+    const blob = new Blob(['﻿' + buildCsvString()], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `Bitacora_Portal_Alcala_${formatFileTimestamp(Date.now()).slice(0, 8)}.csv`;
+    a.click();
+    showToast('✅ Bitácora CSV descargada');
+  }
+
+  // Event Listeners
+  document.getElementById('levelSelect').addEventListener('change', (e) => {
+    currentLevelId = e.target.value;
+    viewAllMode = false;
+    refreshUI();
+  });
+
+  document.getElementById('btnOpenCamera').addEventListener('click', () => {
+    document.getElementById('cameraInput').value = '';
+    document.getElementById('cameraInput').click();
+  });
+
+  document.getElementById('btnOpenGallery').addEventListener('click', () => {
+    document.getElementById('galleryInput').value = '';
+    document.getElementById('galleryInput').click();
+  });
+
+  document.getElementById('cameraInput').addEventListener('change', (e) => handleFilesSelected(e.target.files));
+  document.getElementById('galleryInput').addEventListener('change', (e) => handleFilesSelected(e.target.files));
+
+  document.getElementById('btnFilterAll').addEventListener('click', () => {
+    viewAllMode = !viewAllMode;
+    refreshUI();
+  });
+
+  document.getElementById('btnClearLevel').addEventListener('click', async () => {
+    const levelPhotos = allPhotos.filter(p => p.levelId === currentLevelId);
+    if (levelPhotos.length === 0) return;
+    if (confirm(`¿Eliminar todas las ${levelPhotos.length} fotos de esta carpeta?`)) {
+      for (const p of levelPhotos) {
+        await deletePhotoFromDB(p.id);
+      }
+      await refreshUI();
+      showToast('Carpeta vaciada');
+    }
+  });
+
+  document.getElementById('btnCloseModal').addEventListener('click', () => {
+    document.getElementById('previewModal').classList.remove('open');
+  });
+
+  document.getElementById('btnDeleteModal').addEventListener('click', async () => {
+    if (!activeModalPhotoId) return;
+    if (confirm('¿Eliminar esta foto?')) {
+      await deletePhotoFromDB(activeModalPhotoId);
+      document.getElementById('previewModal').classList.remove('open');
+      await refreshUI();
+      showToast('🗑️ Foto eliminada');
+    }
+  });
+
+  document.getElementById('btnExportZip').addEventListener('click', exportZip);
+  document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+  document.getElementById('btnPrintPdf').addEventListener('click', () => window.print());
+
+  // Arranque
+  initDB().then(refreshUI).catch(err => {
+    console.error(err);
+    alert('Error al iniciar almacenamiento local en este navegador.');
+  });
+</script>
+</body>
+</html>
