@@ -2,8 +2,9 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Portal Alcalá" />
@@ -11,18 +12,21 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #1e293b;
-      --surface-2: #334155;
+      --bg: #080d1a;
+      --surface: #111827;
+      --surface-elevated: #1e293b;
+      --surface-3: #334155;
       --primary: #f59e0b;
       --primary-dark: #d97706;
+      --primary-glow: rgba(245, 158, 11, 0.28);
       --accent: #38bdf8;
       --success: #10b981;
       --danger: #ef4444;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #334155;
-      --radius: 14px;
+      --border: #1f2937;
+      --border-light: #334155;
+      --radius: 16px;
     }
 
     * {
@@ -30,173 +34,298 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      padding-bottom: 92px;
     }
 
+    body {
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    }
+
+    /* Header móvil limpio */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(15, 23, 42, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      background: rgba(8, 13, 26, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
     }
 
     .header-top {
+      max-width: 760px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .brand-badge {
+      flex-shrink: 0;
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #0f172a;
-      font-weight: 800;
+      color: #090d16;
+      font-weight: 900;
       font-size: 13px;
-      padding: 6px 9px;
+      padding: 7px 9px;
       border-radius: 10px;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
+      box-shadow: 0 2px 10px var(--primary-glow);
+    }
+
+    .brand-title {
+      min-width: 0;
     }
 
     .brand-title h1 {
       margin: 0;
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
       line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-title p {
       margin: 2px 0 0;
       font-size: 11px;
       color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .stats-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-light);
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 600;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
       color: var(--accent);
       white-space: nowrap;
     }
 
+    .btn-install {
+      display: none;
+      background: var(--primary);
+      color: #090d16;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .container {
-      max-width: 780px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 14px 16px;
+      padding: 12px 12px;
     }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-light);
       border-radius: var(--radius);
       padding: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
     }
 
     .section-label {
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       color: var(--muted);
       font-weight: 700;
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
-    .level-selector-row {
+    /* Pestañas principales de Área (Sótano / Niveles / Otros) */
+    .zone-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      margin-bottom: 12px;
+    }
+
+    .zone-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 9px 6px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
       display: flex;
-      gap: 8px;
+      flex-direction: column;
       align-items: center;
+      gap: 2px;
+      transition: all 0.15s ease;
+    }
+
+    .zone-tab.active {
+      background: var(--surface-elevated);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .zone-tab span.tab-count {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .zone-tab.active span.tab-count {
+      color: var(--text);
     }
 
     select, input[type="text"] {
       width: 100%;
       background: var(--bg);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      border-radius: 11px;
       padding: 11px 12px;
       font-size: 15px;
       font-weight: 600;
       outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .select-wrap::after {
+      content: "▼";
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 10px;
+      color: var(--muted);
+      pointer-events: none;
     }
 
     select:focus, input[type="text"]:focus {
       border-color: var(--primary);
     }
 
+    /* Chips horizontales rápidos */
     .level-chips {
       display: flex;
       gap: 6px;
       overflow-x: auto;
       padding: 10px 0 2px;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
     .level-chips::-webkit-scrollbar { display: none; }
 
     .chip {
       flex: 0 0 auto;
       background: var(--bg);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-light);
       color: var(--muted);
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 6px 11px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .chip.active {
       background: var(--primary);
-      color: #0f172a;
+      color: #090d16;
       border-color: var(--primary);
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .chip .count {
-      background: rgba(15, 23, 42, 0.25);
+      background: rgba(9, 13, 22, 0.25);
       padding: 1px 6px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10px;
     }
 
     .chip:not(.active) .count {
-      background: var(--surface-2);
+      background: var(--surface-elevated);
       color: var(--text);
     }
 
-    .grid-2 {
+    /* Botonera rápida de Apartamentos (1 al 8 + Pasillo) */
+    .apto-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 6px;
     }
 
-    @media (max-width: 480px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
+    .apto-btn {
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .apto-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .apto-btn.pasillo-btn {
+      grid-column: span 2;
+    }
+
+    .field-group {
+      margin-bottom: 10px;
     }
 
     .field-group label {
@@ -209,50 +338,50 @@
 
     .capture-actions {
       display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 10px;
+      grid-template-columns: 2.2fr 1fr;
+      gap: 8px;
       margin-top: 12px;
     }
 
     .btn {
       border: none;
       border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 15px;
-      font-weight: 700;
+      padding: 14px 12px;
+      font-size: 14px;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: transform 0.1s ease, opacity 0.15s ease;
+      gap: 6px;
+      transition: transform 0.1s ease;
     }
 
     .btn:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
 
     .btn-camera {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #0f172a;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+      color: #090d16;
+      box-shadow: 0 4px 16px var(--primary-glow);
     }
 
     .btn-gallery {
-      background: var(--surface-2);
+      background: var(--surface-elevated);
       color: var(--text);
-      border: 1px solid #475569;
+      border: 1px solid var(--border-light);
     }
 
     .btn-sm {
-      padding: 8px 12px;
-      font-size: 12px;
-      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 11px;
+      border-radius: 8px;
     }
 
     .btn-outline {
       background: transparent;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-light);
       color: var(--text);
     }
 
@@ -262,22 +391,24 @@
     }
 
     .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
+      background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      border: 1px solid rgba(239, 68, 68, 0.35);
     }
 
     .toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       margin-top: 10px;
       padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
+      border-top: 1px solid var(--border-light);
+      font-size: 12px;
       color: var(--muted);
     }
 
+    /* Galería */
     .gallery-header {
       display: flex;
       justify-content: space-between;
@@ -289,21 +420,29 @@
 
     .gallery-header h2 {
       margin: 0;
-      font-size: 16px;
+      font-size: 15px;
+      font-weight: 800;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .photo-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .photo-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
     }
 
     .photo-card {
       background: var(--bg);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-light);
       border-radius: 12px;
       overflow: hidden;
       display: flex;
@@ -328,18 +467,24 @@
       position: absolute;
       top: 6px;
       left: 6px;
-      background: rgba(15, 23, 42, 0.85);
+      right: 6px;
+      background: rgba(8, 13, 26, 0.86);
       color: var(--primary);
       font-size: 10px;
-      font-weight: 700;
-      padding: 3px 7px;
+      font-weight: 800;
+      padding: 3px 6px;
       border-radius: 6px;
-      border: 1px solid rgba(245, 158, 11, 0.4);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: fit-content;
+      max-width: calc(100% - 12px);
     }
 
     .photo-meta {
-      padding: 8px 10px;
-      font-size: 12px;
+      padding: 8px;
+      font-size: 11px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -351,66 +496,69 @@
       font-weight: 700;
       color: var(--text);
       line-height: 1.25;
+      font-size: 12px;
     }
 
     .photo-meta .sub {
       color: var(--muted);
-      font-size: 11px;
+      font-size: 10px;
     }
 
     .photo-actions {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 6px;
-      border-top: 1px solid #1e293b;
-      margin-top: 4px;
+      padding-top: 5px;
+      border-top: 1px solid var(--border);
+      margin-top: 3px;
     }
 
     .empty-state {
+      grid-column: 1 / -1;
       text-align: center;
-      padding: 32px 16px;
+      padding: 28px 14px;
       color: var(--muted);
-      border: 1px dashed var(--border);
+      border: 1px dashed var(--border-light);
       border-radius: 12px;
     }
 
     .empty-state p {
       margin: 6px 0 0;
-      font-size: 13px;
+      font-size: 12px;
+      line-height: 1.4;
     }
 
-    /* Bottom Bar */
+    /* Barra inferior fija */
     .bottom-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      padding: 10px 14px;
-      display: flex;
-      justify-content: center;
-      gap: 8px;
+      background: rgba(8, 13, 26, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-light);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 0.8fr;
+      gap: 6px;
       z-index: 60;
     }
 
     .bottom-bar .btn {
-      flex: 1;
-      max-width: 240px;
-      padding: 11px 10px;
-      font-size: 13px;
+      padding: 11px 8px;
+      font-size: 12px;
+      border-radius: 10px;
     }
 
-    /* Modal */
+    /* Modal Vista Previa */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.92);
+      background: rgba(2, 6, 23, 0.94);
       z-index: 100;
-      padding: 16px;
+      padding: 14px;
       overflow-y: auto;
       align-items: center;
       justify-content: center;
@@ -422,160 +570,170 @@
 
     .modal-content {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-light);
       border-radius: 16px;
-      max-width: 680px;
+      max-width: 640px;
       width: 100%;
       overflow: hidden;
     }
 
     .modal-img {
       width: 100%;
-      max-height: 65vh;
+      max-height: 62vh;
       object-fit: contain;
       background: #000;
       display: block;
     }
 
     .modal-body {
-      padding: 14px 16px;
+      padding: 14px;
     }
 
     .toast {
       position: fixed;
-      top: 72px;
+      top: 68px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--success);
       color: #052e16;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 10px 18px;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 9px 16px;
       border-radius: 999px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
       z-index: 200;
       display: none;
+      white-space: nowrap;
     }
 
-    /* Print Styles */
+    /* Impresión / PDF */
     @media print {
       body { background: #fff; color: #000; padding: 0; }
       header, .capture-card, .bottom-bar, .no-print { display: none !important; }
-      .card { border: none; background: #fff; padding: 0; }
-      .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .card { border: none; background: #fff; padding: 0; box-shadow: none; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .photo-card { border: 1px solid #cbd5e1; background: #fff; break-inside: avoid; }
       .photo-meta .partida { color: #0f172a; }
       .photo-meta .sub { color: #475569; }
-      .print-header { display: block !important; margin-bottom: 16px; border-bottom: 2px solid #0f172a; padding-bottom: 8px; }
+      .print-header { display: block !important; margin-bottom: 14px; border-bottom: 2px solid #0f172a; padding-bottom: 8px; }
     }
     .print-header { display: none; }
   </style>
 </head>
 <body>
 
-<div id="toast" class="toast">Foto guardada en nivel</div>
+<div id="toast" class="toast">Foto guardada</div>
 
 <header>
   <div class="header-top">
     <div class="brand">
       <div class="brand-badge">LUX</div>
       <div class="brand-title">
-        <h1>Portal Alcalá — Control Fotográfico</h1>
-        <p>Instalaciones Eléctricas Verticales (21 Niveles)</p>
+        <h1>Portal Alcalá</h1>
+        <p>Control Fotográfico de Obra</p>
       </div>
     </div>
-    <div class="stats-pill" id="totalCounter">0 fotos</div>
+    <div class="header-actions">
+      <button type="button" id="btnInstallApp" class="btn-install">📲 Instalar App</button>
+      <div class="stats-pill" id="totalCounter">0 fotos</div>
+    </div>
   </div>
 </header>
 
 <div class="container">
   <div class="print-header">
-    <h2 style="margin:0;">Reporte Fotográfico de Obra — Proyecto Portal Alcalá</h2>
+    <h2 style="margin:0;">Reporte Fotográfico — Proyecto Portal Alcalá</h2>
     <p style="margin:4px 0 0; font-size:13px;" id="printSubtitle">LUX Ingenieros</p>
   </div>
 
-  <!-- Selector de Carpeta / Nivel y Captura -->
+  <!-- Panel de Selección y Cámara -->
   <div class="card capture-card">
     <div class="section-label">
-      <span>1. Carpeta Activa (Nivel de Torre)</span>
-      <span id="folderBadge" style="color: var(--primary);">0 fotos en carpeta</span>
+      <span>1. Área del Proyecto</span>
+      <span id="folderBadge" style="color: var(--primary);">0 fotos aquí</span>
     </div>
 
-    <div class="level-selector-row">
-      <select id="levelSelect"></select>
+    <!-- Pestañas de Área: Sótanos | Niveles 1-21 | Otros -->
+    <div class="zone-tabs" id="zoneTabs">
+      <button type="button" class="zone-tab" data-category="sotanos">
+        <span>🅿️ Sótanos</span>
+        <span class="tab-count" id="countCatSotanos">0 fotos</span>
+      </button>
+      <button type="button" class="zone-tab active" data-category="niveles">
+        <span>🏢 Niveles 1–21</span>
+        <span class="tab-count" id="countCatNiveles">0 fotos</span>
+      </button>
+      <button type="button" class="zone-tab" data-category="otros">
+        <span>📌 Otros</span>
+        <span class="tab-count" id="countCatOtros">0 fotos</span>
+      </button>
     </div>
 
-    <div class="level-chips" id="levelChips"></div>
-
-    <div style="margin-top: 14px;" class="section-label">
-      <span>2. Etiquetado Rápido (Opcional)</span>
+    <!-- Selector de Carpeta dentro de la categoría -->
+    <div class="select-wrap">
+      <select id="folderSelect"></select>
     </div>
 
-    <div class="grid-2">
-      <div class="field-group">
-        <label for="partidaSelect">Partida Eléctrica</label>
-        <select id="partidaSelect">
-          <option value="Canalizado en Losa">Canalizado en Losa</option>
-          <option value="Canalizado A/C en Losa">Canalizado A/C en Losa</option>
-          <option value="Canalizado en Divisiones">Canalizado en Divisiones</option>
-          <option value="Canalizado Pasillos">Canalizado Pasillos</option>
-          <option value="Ducto Eléctrico / Cuarto Eléctrico">Ducto Eléctrico / Cuarto Eléctrico</option>
-          <option value="Acometida / Tableros Aptos">Acometida / Tableros Aptos</option>
-          <option value="Alambrado CCA #12 / #10">Alambrado CCA #12 / #10</option>
-          <option value="Teléfono / Datos / Especiales">Teléfono / Datos / Especiales</option>
-          <option value="Inspección / Observación">Inspección / Observación</option>
-        </select>
+    <div class="level-chips" id="folderChips"></div>
+
+    <!-- Sección Sub-zona (Apartamentos 1-8 / Pasillos) solo cuando está en Niveles -->
+    <div id="subzonaSection" style="margin-top: 12px;">
+      <div class="section-label" style="margin-bottom: 4px;">
+        <span>2. Ubicación en el Nivel</span>
+        <span id="selectedSubzonaLabel" style="color: var(--accent);">Pasillo / Áreas Comunes</span>
       </div>
-      <div class="field-group">
-        <label for="zonaSelect">Apartamento / Zona</label>
-        <select id="zonaSelect">
-          <option value="General del Nivel">General del Nivel</option>
-          <option value="Apto 1">Apartamento 1</option>
-          <option value="Apto 2">Apartamento 2</option>
-          <option value="Apto 3">Apartamento 3</option>
-          <option value="Apto 4">Apartamento 4</option>
-          <option value="Apto 5">Apartamento 5</option>
-          <option value="Apto 6">Apartamento 6</option>
-          <option value="Apto 7">Apartamento 7</option>
-          <option value="Apto 8">Apartamento 8</option>
-          <option value="Pasillo / Circulación">Pasillo / Circulación</option>
-          <option value="Cuarto Eléctrico / Ducto">Cuarto Eléctrico / Ducto</option>
-          <option value="Área Condensadoras">Área Condensadoras</option>
-        </select>
+      <div class="apto-grid" id="aptoButtons">
+        <button type="button" class="apto-btn pasillo-btn active" data-subzona="Pasillo / Áreas Comunes">🚶 Pasillo / Común</button>
+        <button type="button" class="apto-btn pasillo-btn" data-subzona="Ducto / Cuarto Eléctrico">⚡ Ducto / Cuarto Eléc.</button>
+        <button type="button" class="apto-btn" data-subzona="Apto 1">Apto 1</button>
+        <button type="button" class="apto-btn" data-subzona="Apto 2">Apto 2</button>
+        <button type="button" class="apto-btn" data-subzona="Apto 3">Apto 3</button>
+        <button type="button" class="apto-btn" data-subzona="Apto 4">Apto 4</button>
+        <button type="button" class="apto-btn" data-subzona="Apto 5">Apto 5</button>
+        <button type="button" class="apto-btn" data-subzona="Apto 6">Apto 6</button>
+        <button type="button" class="apto-btn" data-subzona="Apto 7">Apto 7</button>
+        <button type="button" class="apto-btn" data-subzona="Apto 8">Apto 8</button>
       </div>
     </div>
 
-    <div class="field-group">
-      <label for="notaInput">Nota o detalle en sitio</label>
-      <input type="text" id="notaInput" placeholder="Ej. Tubería 1 1/4'' hacia tablero, avance 80%..." />
+    <!-- Selector dinámico de Partidas según Área (Sótano vs Nivel vs Otros) -->
+    <div style="margin-top: 12px;" class="field-group">
+      <label for="partidaSelect" id="partidaLabel">3. Partida Eléctrica</label>
+      <div class="select-wrap">
+        <select id="partidaSelect"></select>
+      </div>
+    </div>
+
+    <div class="field-group" style="margin-bottom: 0;">
+      <label for="notaInput">Detalle o nota en sitio (opcional)</label>
+      <input type="text" id="notaInput" placeholder="Ej. Avance 80%, tubería 1 1/4'' hacia tablero..." />
     </div>
 
     <div class="toggle-row">
-      <span>Estampar sello (Nivel, Partida y Fecha) en la foto</span>
+      <span>Estampar sello técnico (Área, Partida y Fecha)</span>
       <input type="checkbox" id="stampToggle" checked style="width:18px; height:18px; accent-color: var(--primary);" />
     </div>
 
-    <!-- Inputs ocultos para cámara y galería -->
     <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" />
     <input type="file" id="galleryInput" accept="image/*" multiple style="display:none;" />
 
     <div class="capture-actions">
       <button type="button" class="btn btn-camera" id="btnOpenCamera">
-        📷 Tomar Foto al Nivel
+        📷 Tomar Foto
       </button>
       <button type="button" class="btn btn-gallery" id="btnOpenGallery">
-        🖼️ Subir
+        🖼️ Galería
       </button>
     </div>
   </div>
 
-  <!-- Vista de Carpeta del Nivel -->
+  <!-- Vista de Carpetas y Evidencias -->
   <div class="card">
     <div class="gallery-header">
       <h2 id="currentFolderTitle">📁 Nivel 1</h2>
       <div class="no-print" style="display:flex; gap:6px;">
-        <button type="button" class="btn btn-sm btn-outline" id="btnFilterAll">Ver Todos</button>
-        <button type="button" class="btn btn-sm btn-danger" id="btnClearLevel">Vaciar Nivel</button>
+        <button type="button" class="btn btn-sm btn-outline" id="btnFilterAll">Ver Todo</button>
+        <button type="button" class="btn btn-sm btn-danger" id="btnClearLevel">Vaciar</button>
       </div>
     </div>
 
@@ -583,13 +741,13 @@
   </div>
 </div>
 
-<!-- Barra Inferior de Exportación -->
+<!-- Barra Inferior -->
 <div class="bottom-bar no-print">
   <button type="button" class="btn btn-success" id="btnExportZip">
-    📦 Descargar ZIP por Niveles
+    📦 ZIP por Carpetas
   </button>
   <button type="button" class="btn btn-outline" id="btnExportCsv">
-    📊 Bitácora CSV
+    📊 Excel CSV
   </button>
   <button type="button" class="btn btn-outline" id="btnPrintPdf">
     🖨️ PDF
@@ -603,13 +761,13 @@
     <div class="modal-body">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
         <div>
-          <strong id="modalTitle" style="font-size:15px; display:block;"></strong>
+          <strong id="modalTitle" style="font-size:14px; display:block;"></strong>
           <span id="modalSubtitle" style="font-size:12px; color:var(--muted);"></span>
         </div>
         <button type="button" class="btn btn-sm btn-outline" id="btnCloseModal">Cerrar</button>
       </div>
       <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
-        <a id="btnDownloadSingle" class="btn btn-sm btn-camera" download="foto.jpg">Descargar Foto</a>
+        <a id="btnDownloadSingle" class="btn btn-sm btn-camera" download="foto.jpg">Guardar en Teléfono</a>
         <button type="button" class="btn btn-sm btn-danger" id="btnDeleteModal">Eliminar</button>
       </div>
     </div>
@@ -617,26 +775,166 @@
 </div>
 
 <script>
-  const LEVELS = [
-    { id: 'Sotano_Cuarto_Electrico', label: 'Sótano / Cuarto Eléctrico' },
+  // =========================================================
+  // 1. SOPORTE PWA (MANIFIESTO + SERVICE WORKER DINÁMICO)
+  // =========================================================
+  (function setupPWA() {
+    try {
+      // Crear ícono SVG embebido para la app instalable
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="96" fill="#0f172a"/>
+        <rect x="44" y="44" width="424" height="424" rx="72" fill="none" stroke="#f59e0b" stroke-width="20"/>
+        <text x="256" y="245" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="135" fill="#f59e0b">LUX</text>
+        <text x="256" y="345" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="48" fill="#f8fafc">PORTAL ALCALÁ</text>
+      </svg>`;
+      const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgIcon)));
+
+      // Asociar apple-touch-icon
+      const appleIcon = document.createElement('link');
+      appleIcon.rel = 'apple-touch-icon';
+      appleIcon.href = iconUrl;
+      document.head.appendChild(appleIcon);
+
+      // Generar Web App Manifest dinámico
+      const baseUrl = window.location.href.split('#')[0].split('?')[0];
+      const manifest = {
+        name: 'Control de Obra - Portal Alcalá',
+        short_name: 'Portal Alcalá',
+        description: 'Registro fotográfico por niveles, sótanos y apartamentos - LUX Ingenieros',
+        start_url: baseUrl,
+        scope: baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1),
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#080d1a',
+        theme_color: '#0f172a',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+
+      // Registrar Service Worker desde Blob si está en HTTPS
+      if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+        const swCode = `
+          const CACHE_NAME = 'portal-alcala-v2';
+          self.addEventListener('install', (e) => {
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (e) => {
+            e.waitUntil(clients.claim());
+          });
+          self.addEventListener('fetch', (e) => {
+            e.respondWith(
+              fetch(e.request).then((res) => {
+                const copy = res.clone();
+                caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy)).catch(() => {});
+                return res;
+              }).catch(() => caches.match(e.request))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      }
+    } catch (e) {
+      console.warn('PWA setup notice:', e);
+    }
+  })();
+
+  let deferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const btn = document.getElementById('btnInstallApp');
+    if (btn) btn.style.display = 'inline-block';
+  });
+
+  document.getElementById('btnInstallApp').addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    if (outcome === 'accepted') {
+      document.getElementById('btnInstallApp').style.display = 'none';
+    }
+    deferredInstallPrompt = null;
+  });
+
+  // =========================================================
+  // 2. ESTRUCTURA DE ÁREAS, NIVELES Y PARTIDAS DE PORTAL ALCALÁ
+  // =========================================================
+  const FOLDERS = [
+    // Sótanos
+    { id: 'Sotano_01', label: 'Sótano 1', shortLabel: 'Sótano 1', category: 'sotanos' },
+    { id: 'Sotano_02', label: 'Sótano 2', shortLabel: 'Sótano 2', category: 'sotanos' },
+    { id: 'Sotano_03', label: 'Sótano 3', shortLabel: 'Sótano 3', category: 'sotanos' },
+    { id: 'Cuarto_Electrico_Sotano', label: 'Cuarto Eléctrico / Subestación', shortLabel: 'Cuarto Eléc.', category: 'sotanos' },
+
+    // Niveles 1 al 21
     ...Array.from({ length: 21 }, (_, i) => ({
       id: `Nivel_${String(i + 1).padStart(2, '0')}`,
-      label: `Nivel ${i + 1}`
+      label: `Nivel ${i + 1}`,
+      shortLabel: `N${i + 1}`,
+      category: 'niveles'
     })),
-    { id: 'Azotea', label: 'Azotea' }
+
+    // Otros / Exteriores / Detalles Generales
+    { id: 'Azotea_Cubierta', label: 'Azotea / Cubierta', shortLabel: 'Azotea', category: 'otros' },
+    { id: 'Exteriores_Acometidas', label: 'Exteriores / Acometidas', shortLabel: 'Exteriores', category: 'otros' },
+    { id: 'Area_Condensadoras', label: 'Área de Condensadoras', shortLabel: 'Condensadoras', category: 'otros' },
+    { id: 'Otros_Detalles', label: 'Otros / Detalles Generales', shortLabel: 'Otros', category: 'otros' }
   ];
 
-  const DB_NAME = 'PortalAlcalaObraDB';
+  const PARTIDAS_BY_CATEGORY = {
+    sotanos: [
+      'Canalizado de Luces',
+      'Luces de Emergencia',
+      'Tomacorrientes',
+      'Fuerza / Alimentadores',
+      'Bandejas / Ductos Eléctricos',
+      'Tableros / Subestación',
+      'Sistema de Tierras / Pararrayos',
+      'Inspección / Observación Sótano'
+    ],
+    niveles: [
+      'Canalizado en Losa',
+      'Canalizado A/C en Losa',
+      'Canalizado en Divisiones',
+      'Canalizado Pasillos (Luces / Emerg. / Tomas)',
+      'Ducto Eléctrico / Cuarto Eléctrico',
+      'Acometida / Tableros Aptos',
+      'Alambrado CCA #12 / #10',
+      'Teléfono / Datos / Especiales',
+      'Inspección / Observación Nivel'
+    ],
+    otros: [
+      'Detalle Exterior / Fachada',
+      'Obra Civil / Zanjas / Registros',
+      'Equipos / Transformador / Generador',
+      'Pararrayos / Bajante / Puesta a Tierra',
+      'Materiales / Almacenamiento en Obra',
+      'Inspección / Novedad General'
+    ]
+  };
+
+  const DB_NAME = 'PortalAlcalaObraDB_v2';
   const DB_VERSION = 1;
   const STORE_NAME = 'photos';
 
   let db;
   let allPhotos = [];
-  let currentLevelId = 'Nivel_01';
+  let currentCategory = 'niveles';
+  let currentFolderId = 'Nivel_01';
+  let currentSubzona = 'Pasillo / Áreas Comunes';
   let viewAllMode = false;
   let activeModalPhotoId = null;
 
-  // Inicializar IndexedDB
   function initDB() {
     return new Promise((resolve, reject) => {
       const request = indexedDB.open(DB_NAME, DB_VERSION);
@@ -644,7 +942,7 @@
         const database = e.target.result;
         if (!database.objectStoreNames.contains(STORE_NAME)) {
           const store = database.createObjectStore(STORE_NAME, { keyPath: 'id' });
-          store.createIndex('levelId', 'levelId', { unique: false });
+          store.createIndex('folderId', 'folderId', { unique: false });
         }
       };
       request.onsuccess = (e) => {
@@ -690,7 +988,7 @@
     t.textContent = msg;
     t.style.display = 'block';
     clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2400);
+    window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2300);
   }
 
   function formatDateTime(ts) {
@@ -705,7 +1003,6 @@
     return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
   }
 
-  // Procesar imagen, redimensionar suavemente para rendimiento y estampar sello técnico
   function processImageFile(file, meta) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -732,19 +1029,20 @@
           ctx.drawImage(img, 0, 0, w, h);
 
           if (meta.stamp) {
-            const barH = Math.max(54, Math.round(h * 0.075));
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+            const barH = Math.max(58, Math.round(h * 0.08));
+            ctx.fillStyle = 'rgba(8, 13, 26, 0.85)';
             ctx.fillRect(0, h - barH, w, barH);
 
             ctx.fillStyle = '#f59e0b';
             ctx.fillRect(0, h - barH, 8, barH);
 
             const fontSizeMain = Math.max(15, Math.round(barH * 0.34));
-            const fontSizeSub = Math.max(12, Math.round(barH * 0.26));
+            const fontSizeSub = Math.max(12, Math.round(barH * 0.25));
 
             ctx.fillStyle = '#f8fafc';
             ctx.font = `bold ${fontSizeMain}px sans-serif`;
-            const line1 = `PORTAL ALCALÁ | ${meta.levelLabel.toUpperCase()} — ${meta.zona}`;
+            const ubicacionText = meta.subzona ? ` — ${meta.subzona}` : '';
+            const line1 = `PORTAL ALCALÁ | ${meta.folderLabel.toUpperCase()}${ubicacionText}`;
             ctx.fillText(line1, 18, h - barH + fontSizeMain + 6);
 
             ctx.fillStyle = '#cbd5e1';
@@ -755,7 +1053,7 @@
 
           canvas.toBlob((blob) => {
             if (blob) resolve(blob);
-            else reject(new Error('Error al generar imagen'));
+            else reject(new Error('Error al procesar imagen'));
           }, 'image/jpeg', 0.85);
         };
         img.onerror = reject;
@@ -768,9 +1066,9 @@
 
   async function handleFilesSelected(fileList) {
     if (!fileList || fileList.length === 0) return;
-    const levelObj = LEVELS.find(l => l.id === currentLevelId);
+    const folderObj = FOLDERS.find(f => f.id === currentFolderId);
     const partida = document.getElementById('partidaSelect').value;
-    const zona = document.getElementById('zonaSelect').value;
+    const subzona = folderObj.category === 'niveles' ? currentSubzona : '';
     const nota = document.getElementById('notaInput').value.trim();
     const stamp = document.getElementById('stampToggle').checked;
 
@@ -779,24 +1077,25 @@
       const ts = Date.now() + savedCount;
       const dateStr = formatDateTime(ts);
       const blob = await processImageFile(file, {
-        levelLabel: levelObj.label,
+        folderLabel: folderObj.label,
+        subzona,
         partida,
-        zona,
         nota,
         dateStr,
         stamp
       });
 
       const cleanPartida = partida.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]+/g, '_').replace(/^_|_$/g, '');
-      const cleanZona = zona.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
-      const filename = `${levelObj.id}_${cleanZona}_${cleanPartida}_${formatFileTimestamp(ts)}.jpg`;
+      const cleanSub = subzona ? '_' + subzona.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '') : '';
+      const filename = `${folderObj.id}${cleanSub}_${cleanPartida}_${formatFileTimestamp(ts)}.jpg`;
 
       const photoRecord = {
         id: `photo_${ts}_${Math.random().toString(36).slice(2, 7)}`,
-        levelId: levelObj.id,
-        levelLabel: levelObj.label,
+        category: folderObj.category,
+        folderId: folderObj.id,
+        folderLabel: folderObj.label,
+        subzona,
         partida,
-        zona,
         nota,
         timestamp: ts,
         dateStr,
@@ -810,70 +1109,111 @@
 
     viewAllMode = false;
     await refreshUI();
-    showToast(`✅ ${savedCount} foto(s) guardada(s) en ${levelObj.label}`);
+    showToast(`✅ ${savedCount} foto(s) en ${folderObj.label}`);
   }
 
-  function renderSelectors() {
-    const select = document.getElementById('levelSelect');
-    const chips = document.getElementById('levelChips');
+  function renderControls() {
+    const countsByFolder = {};
+    const countsByCat = { sotanos: 0, niveles: 0, otros: 0 };
 
-    const counts = {};
     for (const p of allPhotos) {
-      counts[p.levelId] = (counts[p.levelId] || 0) + 1;
+      countsByFolder[p.folderId] = (countsByFolder[p.folderId] || 0) + 1;
+      if (countsByCat[p.category] !== undefined) {
+        countsByCat[p.category]++;
+      }
     }
 
-    select.innerHTML = LEVELS.map(l => {
-      const c = counts[l.id] || 0;
-      return `<option value="${l.id}" ${l.id === currentLevelId ? 'selected' : ''}>📁 ${l.label} (${c} fotos)</option>`;
+    document.getElementById('countCatSotanos').textContent = `${countsByCat.sotanos} foto${countsByCat.sotanos === 1 ? '' : 's'}`;
+    document.getElementById('countCatNiveles').textContent = `${countsByCat.niveles} foto${countsByCat.niveles === 1 ? '' : 's'}`;
+    document.getElementById('countCatOtros').textContent = `${countsByCat.otros} foto${countsByCat.otros === 1 ? '' : 's'}`;
+    document.getElementById('totalCounter').textContent = `${allPhotos.length} total`;
+
+    // Activar pestaña de categoría
+    document.querySelectorAll('.zone-tab').forEach(tab => {
+      tab.classList.toggle('active', tab.dataset.category === currentCategory);
+    });
+
+    // Filtrar carpetas de la categoría activa
+    const catFolders = FOLDERS.filter(f => f.category === currentCategory);
+    if (!catFolders.some(f => f.id === currentFolderId)) {
+      currentFolderId = catFolders[0].id;
+    }
+
+    const select = document.getElementById('folderSelect');
+    select.innerHTML = catFolders.map(f => {
+      const c = countsByFolder[f.id] || 0;
+      return `<option value="${f.id}" ${f.id === currentFolderId ? 'selected' : ''}>📁 ${f.label} (${c} fotos)</option>`;
     }).join('');
 
-    chips.innerHTML = LEVELS.map(l => {
-      const c = counts[l.id] || 0;
-      const active = !viewAllMode && l.id === currentLevelId ? 'active' : '';
-      return `<button type="button" class="chip ${active}" data-level="${l.id}">
-        <span>${l.label.replace('Sótano / Cuarto Eléctrico', 'Sótano/CE')}</span>
+    const chips = document.getElementById('folderChips');
+    chips.innerHTML = catFolders.map(f => {
+      const c = countsByFolder[f.id] || 0;
+      const active = !viewAllMode && f.id === currentFolderId ? 'active' : '';
+      return `<button type="button" class="chip ${active}" data-folder="${f.id}">
+        <span>${f.shortLabel}</span>
         <span class="count">${c}</span>
       </button>`;
     }).join('');
 
     chips.querySelectorAll('.chip').forEach(btn => {
       btn.addEventListener('click', () => {
-        currentLevelId = btn.dataset.level;
+        currentFolderId = btn.dataset.folder;
         viewAllMode = false;
         refreshUI();
       });
     });
 
-    const currentCount = counts[currentLevelId] || 0;
-    document.getElementById('folderBadge').textContent = `${currentCount} foto${currentCount === 1 ? '' : 's'} en carpeta`;
-    document.getElementById('totalCounter').textContent = `${allPhotos.length} total`;
+    // Mostrar/Ocultar sub-zonas de Apartamentos solo en Niveles 1-21
+    const subzonaSec = document.getElementById('subzonaSection');
+    const partidaLabel = document.getElementById('partidaLabel');
+    if (currentCategory === 'niveles') {
+      subzonaSec.style.display = 'block';
+      partidaLabel.textContent = '3. Partida Eléctrica';
+    } else {
+      subzonaSec.style.display = 'none';
+      partidaLabel.textContent = currentCategory === 'sotanos'
+        ? '2. Partida en Sótano'
+        : '2. Tipo de Registro / Detalle';
+    }
+
+    // Actualizar opciones de Partida según categoría
+    const partidaSelect = document.getElementById('partidaSelect');
+    const prevPartida = partidaSelect.value;
+    const options = PARTIDAS_BY_CATEGORY[currentCategory] || [];
+    partidaSelect.innerHTML = options.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+    if (options.includes(prevPartida)) {
+      partidaSelect.value = prevPartida;
+    }
+
+    const currentCount = countsByFolder[currentFolderId] || 0;
+    document.getElementById('folderBadge').textContent = `${currentCount} foto${currentCount === 1 ? '' : 's'} aquí`;
   }
 
   function renderGallery() {
     const grid = document.getElementById('photoGrid');
     const titleEl = document.getElementById('currentFolderTitle');
-    const levelObj = LEVELS.find(l => l.id === currentLevelId);
+    const folderObj = FOLDERS.find(f => f.id === currentFolderId);
 
     const filtered = viewAllMode
       ? [...allPhotos].sort((a, b) => b.timestamp - a.timestamp)
-      : allPhotos.filter(p => p.levelId === currentLevelId).sort((a, b) => b.timestamp - a.timestamp);
+      : allPhotos.filter(p => p.folderId === currentFolderId).sort((a, b) => b.timestamp - a.timestamp);
 
     titleEl.textContent = viewAllMode
-      ? `🗂️ Todas las Carpetas (${filtered.length})`
-      : `📁 ${levelObj.label} (${filtered.length})`;
+      ? `🗂️ Todo el Proyecto (${filtered.length})`
+      : `📁 ${folderObj.label} (${filtered.length})`;
 
     document.getElementById('printSubtitle').textContent = viewAllMode
       ? `LUX Ingenieros — Consolidado General (${filtered.length} evidencias)`
-      : `LUX Ingenieros — Carpeta: ${levelObj.label} (${filtered.length} evidencias)`;
+      : `LUX Ingenieros — ${folderObj.label} (${filtered.length} evidencias)`;
 
-    document.getElementById('btnFilterAll').textContent = viewAllMode ? 'Solo Nivel Actual' : 'Ver Todos';
+    document.getElementById('btnFilterAll').textContent = viewAllMode ? 'Solo Actual' : 'Ver Todo';
 
     if (filtered.length === 0) {
       grid.innerHTML = `
-        <div class="empty-state" style="grid-column: 1 / -1;">
-          <div style="font-size: 32px;">📸</div>
-          <strong>Carpeta vacía en ${levelObj.label}</strong>
-          <p>Presiona <b>"Tomar Foto al Nivel"</b> para capturar evidencia y guardarla aquí automáticamente.</p>
+        <div class="empty-state">
+          <div style="font-size: 30px;">📸</div>
+          <strong>Sin fotos en ${folderObj.label}</strong>
+          <p>Toca <b>"Tomar Foto"</b> para capturar evidencia y guardarla directo en esta carpeta.</p>
         </div>
       `;
       return;
@@ -882,22 +1222,26 @@
     grid.innerHTML = '';
     for (const p of filtered) {
       const url = URL.createObjectURL(p.blob);
+      const badgeText = viewAllMode
+        ? `${p.folderLabel}${p.subzona ? ' • ' + p.subzona : ''}`
+        : (p.subzona || p.folderLabel);
+
       const card = document.createElement('div');
       card.className = 'photo-card';
       card.innerHTML = `
         <div class="photo-thumb-wrap">
           <img src="${url}" alt="${p.partida}" loading="lazy" />
-          <span class="photo-badge">${viewAllMode ? p.levelLabel : p.zona}</span>
+          <span class="photo-badge">${badgeText}</span>
         </div>
         <div class="photo-meta">
           <div>
             <div class="partida">${p.partida}</div>
-            <div class="sub">${viewAllMode ? p.zona + ' • ' : ''}${p.dateStr}</div>
+            <div class="sub">${p.dateStr}</div>
             ${p.nota ? `<div class="sub" style="color:#e2e8f0; margin-top:2px;">"${p.nota}"</div>` : ''}
           </div>
           <div class="photo-actions no-print">
             <span class="sub" style="font-size:10px;">JPG</span>
-            <button type="button" class="btn btn-sm btn-danger" style="padding:3px 8px; font-size:11px;">Borrar</button>
+            <button type="button" class="btn btn-sm btn-danger" style="padding:3px 7px; font-size:10px;">Borrar</button>
           </div>
         </div>
       `;
@@ -919,7 +1263,8 @@
   function openModal(photo, url) {
     activeModalPhotoId = photo.id;
     document.getElementById('modalImg').src = url;
-    document.getElementById('modalTitle').textContent = `${photo.levelLabel} — ${photo.partida} (${photo.zona})`;
+    const sub = photo.subzona ? ` (${photo.subzona})` : '';
+    document.getElementById('modalTitle').textContent = `${photo.folderLabel}${sub} — ${photo.partida}`;
     document.getElementById('modalSubtitle').textContent = `${photo.dateStr}${photo.nota ? ' | ' + photo.nota : ''}`;
     const dl = document.getElementById('btnDownloadSingle');
     dl.href = url;
@@ -929,54 +1274,62 @@
 
   async function refreshUI() {
     allPhotos = await getAllPhotosFromDB();
-    renderSelectors();
+    renderControls();
     renderGallery();
   }
 
-  // Exportar ZIP organizado en carpetas por nivel
+  // Exportar ZIP organizado en carpetas reales: Sotanos / Niveles / Otros
   async function exportZip() {
     if (allPhotos.length === 0) {
       alert('Aún no hay fotos guardadas para exportar.');
       return;
     }
     if (typeof JSZip === 'undefined') {
-      alert('Para descargar en ZIP necesitas conexión a internet la primera vez para cargar el compresor, o usa la opción PDF / descarga individual.');
+      alert('Para generar el ZIP necesitas conexión a internet la primera vez para cargar el compresor, o usa PDF / descarga individual.');
       return;
     }
     showToast('⏳ Generando carpetas ZIP...');
     const zip = new JSZip();
     const root = zip.folder('Portal_Alcala_Evidencia_Obra');
 
+    const catFolderNames = {
+      sotanos: '01_Sotanos',
+      niveles: '02_Niveles_Torre',
+      otros: '03_Otros_y_Exteriores'
+    };
+
     for (const p of allPhotos) {
-      const levelFolder = root.folder(p.levelId);
-      levelFolder.file(p.filename, p.blob);
+      const catDir = root.folder(catFolderNames[p.category] || 'Otros');
+      const subDir = catDir.folder(p.folderId);
+      subDir.file(p.filename, p.blob);
     }
 
-    // Agregar bitácora CSV dentro del ZIP
     const csvContent = buildCsvString();
     root.file('Bitacora_Fotografica_Portal_Alcala.csv', '﻿' + csvContent);
 
     const content = await zip.generateAsync({ type: 'blob' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(content);
-    a.download = `Portal_Alcala_Fotos_Por_Nivel_${formatFileTimestamp(Date.now()).slice(0, 8)}.zip`;
+    a.download = `Portal_Alcala_Fotos_${formatFileTimestamp(Date.now()).slice(0, 8)}.zip`;
     a.click();
-    showToast('✅ ZIP descargado con carpetas por nivel');
+    showToast('✅ ZIP descargado con carpetas');
   }
 
   function buildCsvString() {
-    const headers = ['Nivel', 'Zona_Apto', 'Partida_Electrica', 'Fecha_Hora', 'Nota', 'Archivo'];
+    const headers = ['Area_General', 'Carpeta_Nivel', 'Ubicacion_Apto', 'Partida_Electrica', 'Fecha_Hora', 'Nota', 'Ruta_Archivo'];
     const rows = allPhotos
-      .sort((a, b) => a.levelId.localeCompare(b.levelId) || a.timestamp - b.timestamp)
+      .sort((a, b) => a.folderId.localeCompare(b.folderId) || a.timestamp - b.timestamp)
       .map(p => [
-        p.levelLabel,
-        p.zona,
+        p.category.toUpperCase(),
+        p.folderLabel,
+        p.subzona || 'General',
         p.partida,
         p.dateStr,
         `"${(p.nota || '').replace(/"/g, '""')}"`,
-        `${p.levelId}/${p.filename}`
+        `${p.folderId}/${p.filename}`
       ].join(','));
-    return [headers.join(','), ...rows].join('\n');
+    return [headers.join(','), ...rows].join('
+');
   }
 
   function exportCsv() {
@@ -992,11 +1345,28 @@
     showToast('✅ Bitácora CSV descargada');
   }
 
-  // Event Listeners
-  document.getElementById('levelSelect').addEventListener('change', (e) => {
-    currentLevelId = e.target.value;
+  // Eventos de UI
+  document.querySelectorAll('.zone-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      currentCategory = tab.dataset.category;
+      viewAllMode = false;
+      refreshUI();
+    });
+  });
+
+  document.getElementById('folderSelect').addEventListener('change', (e) => {
+    currentFolderId = e.target.value;
     viewAllMode = false;
     refreshUI();
+  });
+
+  document.querySelectorAll('#aptoButtons .apto-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#aptoButtons .apto-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentSubzona = btn.dataset.subzona;
+      document.getElementById('selectedSubzonaLabel').textContent = currentSubzona;
+    });
   });
 
   document.getElementById('btnOpenCamera').addEventListener('click', () => {
@@ -1018,10 +1388,10 @@
   });
 
   document.getElementById('btnClearLevel').addEventListener('click', async () => {
-    const levelPhotos = allPhotos.filter(p => p.levelId === currentLevelId);
-    if (levelPhotos.length === 0) return;
-    if (confirm(`¿Eliminar todas las ${levelPhotos.length} fotos de esta carpeta?`)) {
-      for (const p of levelPhotos) {
+    const folderPhotos = allPhotos.filter(p => p.folderId === currentFolderId);
+    if (folderPhotos.length === 0) return;
+    if (confirm(`¿Eliminar todas las ${folderPhotos.length} fotos de esta carpeta?`)) {
+      for (const p of folderPhotos) {
         await deletePhotoFromDB(p.id);
       }
       await refreshUI();
@@ -1047,7 +1417,7 @@
   document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
   document.getElementById('btnPrintPdf').addEventListener('click', () => window.print());
 
-  // Arranque
+  // Inicialización
   initDB().then(refreshUI).catch(err => {
     console.error(err);
     alert('Error al iniciar almacenamiento local en este navegador.');
