@@ -1,36 +1,12 @@
-const CACHE_NAME = 'portal-alcala-v4';
-const ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon.svg'
-];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
-  );
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
-        return response;
-      })
-      .catch(() => caches.match(event.request))
-  );
+const prefix='alcala-fotos:'+self.registration.scope+':';
+const version=prefix+'7.2.1';
+const assets=['./','./index.html','./manifest.json','./icon.svg','./zip.js','./app.js','./ui.css'].map(p=>new URL(p,self.registration.scope).href);
+self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(assets))));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  for(const k of await caches.keys()) if(k.startsWith(prefix)&&k!==version) await caches.delete(k);
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET'||!assets.includes(e.request.url.split('?')[0])) return;
+  e.respondWith(caches.open(version).then(async c=>(await c.match(e.request,{ignoreSearch:true}))||fetch(e.request)));
 });

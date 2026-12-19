@@ -1,7 +1,7 @@
 {
   "name": "Control de Obra - Portal Alcalá",
   "short_name": "Portal Alcalá",
-  "description": "Registro fotográfico por niveles, sótanos y apartamentos - LUX Ingenieros",
+  "description": "Gestión de obra, bitácora, calidad y seguridad - LUX Ingenieros",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
