@@ -14,20 +14,23 @@
   <title>Control de Obra - Portal Alcalá | LUX Ingenieros</title>
   <script src="./zip.js"></script>
 <link rel="stylesheet" href="ui.css"></head><body>
-<header><b>LUX</b><div><strong>Portal Alcalá</strong><small>Control de obra · 7.2</small></div><button id="theme" aria-label="Cambiar tema"></button></header>
+<header><b>LUX</b><div><strong>Portal Alcalá</strong><small>Control de obra · 9.0</small></div><button id="theme" aria-label="Cambiar tema"></button></header>
 <main><section id="home"></section><section hidden id="work"></section>
 <section id="capture"><div id="pinNotice"></div>
 <div class="tabs" id="zones"></div>
 <div class="row"><button id="folder" class="wide"></button><button id="walk">Recorrido</button></div>
 <div id="spaces" class="grid"></div>
 <div id="progress" class="muted"></div>
+<div id="quickPhotos" aria-label="Fotos de la ubicación"></div>
+<div class="row" id="actions8"></div>
 <div id="discipline" class="tabs"></div><label><span id="taskTitle">Partida eléctrica</span><button id="task" class="wide"></button></label>
 <input id="partidaSelect" type="hidden">
+<label id="safety8" hidden>Ingeniero de seguridad<select id="engineer8"><option>Ing. Alberto Ortiz</option><option>Ing. Jairo Castillo</option></select></label>
 <label>Subcontrato</label><div id="teams" class="tabs"></div>
 <label>Tipo de registro</label><div id="states" class="tabs"></div>
 <div id="helpers" class="row"></div><label id="noteLabel" for="notaInput">Nota en sitio</label><input id="notaInput" maxlength="450" placeholder="Añadir detalle opcional">
 <div id="assignment" hidden><div class="filters"><label>Responsable<input id="owner" maxlength="80" placeholder="Nombre opcional"></label><label>Fecha límite<input id="due" type="date"></label></div><p id="warning" hidden>La marca urgente es local. Avisá directamente al responsable.</p></div>
-<div id="dock"><div id="target"></div><div class="row" id="actions"><button id="prev">Anterior</button><button id="btnOpenBurst">Ráfaga</button><button id="shoot" class="gold">Foto</button><button id="upload">Subir</button><button id="next">Siguiente</button></div></div>
+<div id="dock"><div id="target"></div><div class="row" id="actions"><button id="prev">Anterior</button><button id="btnOpenBurst">Inspector</button><button id="shoot" class="gold">Foto</button><button id="upload">Subir</button><button id="next">Siguiente</button></div></div>
 <input hidden id="camera" type="file" capture="environment" accept="image/*"><input hidden id="files" type="file" multiple accept="image/*">
 </section>
 <section id="tower" hidden><div id="projectMenu"></div><h1>Cobertura de la torre</h1><p>Ubicaciones con evidencia · 10 por nivel</p>
@@ -36,12 +39,12 @@
 <input id="search" type="search" placeholder="Buscar nota, apartamento o actividad">
 <div class="filters"><label>Ubicación<select id="place"></select></label><label>Subcontrato<select id="team"></select></label><label>Partida<select id="activity"></select></label><label>Estado<select id="state"></select></label><label>Control<select id="kind"></select></label><label>Prioridad<select id="priority"></select></label><label>Desde<input type="date" id="from"></label><label>Hasta<input type="date" id="to"></label></div>
 <div class="row"><button id="reset">Limpiar</button><button id="export" class="gold">Exportar selección</button></div>
-<div class="row"><button id="pick">Seleccionar fotos</button><button id="batch" hidden>Exportar</button><button id="compare" hidden>Comparar</button></div><h2 id="count"></h2><div id="photos" class="photos"></div></section>
+<div class="row"><button id="pick">Seleccionar fotos</button><button id="batch" hidden>Exportar</button><button id="compare" hidden>Comparar</button></div><button id="collage9" class="wide" hidden>Crear collage</button><h2 id="count"></h2><div id="photos" class="photos"></div></section>
 <section id="pending" hidden><div id="followMenu"></div><h1>Observaciones</h1><div id="mode" class="tabs"></div><div class="filters"><label>Control<select id="which"></select></label><label>Subcontrato<select id="contract"></select></label></div>
 <div id="queue" class="tabs"></div><div class="row"><strong id="issueCount"></strong><button id="issueExport">Exportar lista</button></div><div id="issues"></div><input hidden id="fix" type="file" accept="image/*"></section>
 <section id="more" hidden><h1>Gestión de obra</h1><div id="tools7"></div><div class="filters" id="metrics"></div><p id="space"></p>
 <article><h2>Preferencias</h2><label>Supervisor del dispositivo<input id="supervisor" maxlength="80" placeholder="Nombre para el historial"></label><label>Calidad de las fotos<select id="quality"><option value="0.85">Estándar · 1600 px</option><option value="0.72">Compacta · 1200 px</option><option value="0.93">Alta · 2400 px</option></select></label><label><input type="checkbox" id="stampToggle" checked> Sello técnico en fotos nuevas</label><label><input type="checkbox" id="autoZipToggle"> ZIP fotográfico diario desde las 5 p. m.</label><p id="autoZipStatus"></p><p>Requiere la app abierta. Verificá la descarga en el teléfono.</p><button id="btnTestAutoZip">Generar ZIP ahora</button><button hidden id="btnInstallApp">Instalar app</button></article>
-<article><h2>Exportación y respaldo</h2><button class="wide" id="exportAll">Exportar fotos · ZIP, Excel, CSV o PDF</button><p>La copia .alcala incluye fotos, vales, firmas, correcciones, bitácoras, planos, controles y papelera de este navegador.</p><button id="backup" class="gold">Crear copia .alcala</button> <button id="restore">Restaurar</button><input hidden type="file" id="restoreFile"><p id="last"></p></article>
+<article><h2>Exportación y respaldo</h2><button class="wide" id="exportAll">Exportar fotos · ZIP, Excel, CSV o PDF</button><p>El ZIP de fotos incluye originales sin ocultar. La copia .alcala incluye fotos, vales, firmas, correcciones, bitácoras, planos, controles y papelera de este navegador.</p><button id="backup" class="gold">Crear copia .alcala</button> <button id="restore">Restaurar</button><input hidden type="file" id="restoreFile"><p id="last"></p></article>
 <article><h2 id="binTitle">Papelera</h2><div id="bin"></div></article></section>
 </main>
 <nav></nav>
@@ -51,7 +54,9 @@
 <div id="previewModal" class="modal no-print">
   <div class="modal-content">
     <img id="modalImg" class="modal-img" src="" alt="Vista previa" />
+<div id="quickNav" hidden><button id="photoPrev">‹ Anterior</button><strong id="photoIndex" aria-live="polite"></strong><button id="photoNext">Siguiente ›</button></div>
     <div class="modal-body">
+<div id="tools8" class="row"></div>
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
         <div>
           <strong id="modalTitle" style="font-size:14px; display:block;"></strong>
@@ -78,6 +83,7 @@
         <button type="button" class="btn btn-sm btn-outline" id="btnCancelDraw">Cancelar</button>
       </div>
     </div>
+<div class="row"><select aria-label="Herramienta" id="pen8"><option>Trazo libre</option><option>Flecha</option><option>Círculo</option><option>Rectángulo</option><option>Texto</option><option>Número</option><option>Peligro</option></select><button id="undo8">Deshacer</button><button id="redo8">Rehacer</button></div>
     <canvas id="drawCanvas"></canvas>
     <div style="padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
       <div style="display:flex; gap:6px;">
@@ -93,8 +99,10 @@
 <!-- Modal Cámara Continua (Modo Ráfaga) -->
 <div id="burstModal" class="modal no-print">
   <div class="modal-content">
+<div id="ghost8"></div>
     <div class="burst-video-wrap">
       <video id="burstVideo" autoplay playsinline muted></video>
+<div id="overlay8"></div>
       <div class="burst-overlay-info">
         <div>
           <strong id="burstTargetLabel" style="color:var(--primary); display:block;">Nivel 1 — Pasillo</strong>
@@ -103,7 +111,7 @@
         <span id="burstSessionCount" class="stats-pill">0 tomadas</span>
       </div>
     </div>
-    <div class="shutter-bar">
+    <div id="inspect9"></div><div class="shutter-bar">
       <button type="button" class="btn btn-sm btn-outline" id="btnCloseBurst">Listo / Salir</button>
       <button type="button" class="btn-shutter" id="btnTakeBurstShot" title="Capturar foto"></button>
       <span style="font-size:11px; color:var(--muted); width:68px; text-align:right;">Toca para disparar</span>
@@ -111,4 +119,4 @@
   </div>
 </div>
 
-<script src="app.js"></script></body></html>
+<script src="qr.js"></script><script src="pro.js"></script><script src="ocr/tesseract.min.js"></script><script src="studio.js"></script><script src="app.js"></script></body></html>
