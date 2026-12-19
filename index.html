@@ -14,11 +14,11 @@
   <title>Control de Obra - Portal Alcalá | LUX Ingenieros</title>
   <script src="./zip.js"></script>
 <link rel="stylesheet" href="ui.css"></head><body>
-<header><b>LUX</b><div><strong>Portal Alcalá</strong><small>Control de obra · 9.0</small></div><button id="theme" aria-label="Cambiar tema"></button></header>
+<header><b>LUX</b><div><strong>Portal Alcalá</strong><small>Control de obra · 10.0</small></div><button id="theme" aria-label="Cambiar tema"></button></header>
 <main><section id="home"></section><section hidden id="work"></section>
 <section id="capture"><div id="pinNotice"></div>
 <div class="tabs" id="zones"></div>
-<div class="row"><button id="folder" class="wide"></button><button id="walk">Recorrido</button></div>
+<div class="row"><button id="folder" class="wide"></button><button id="inspector91">Cámara PRO</button><button id="walk">Recorrido</button></div>
 <div id="spaces" class="grid"></div>
 <div id="progress" class="muted"></div>
 <div id="quickPhotos" aria-label="Fotos de la ubicación"></div>
@@ -30,7 +30,7 @@
 <label>Tipo de registro</label><div id="states" class="tabs"></div>
 <div id="helpers" class="row"></div><label id="noteLabel" for="notaInput">Nota en sitio</label><input id="notaInput" maxlength="450" placeholder="Añadir detalle opcional">
 <div id="assignment" hidden><div class="filters"><label>Responsable<input id="owner" maxlength="80" placeholder="Nombre opcional"></label><label>Fecha límite<input id="due" type="date"></label></div><p id="warning" hidden>La marca urgente es local. Avisá directamente al responsable.</p></div>
-<div id="dock"><div id="target"></div><div class="row" id="actions"><button id="prev">Anterior</button><button id="btnOpenBurst">Inspector</button><button id="shoot" class="gold">Foto</button><button id="upload">Subir</button><button id="next">Siguiente</button></div></div>
+<div id="dock"><div id="target"></div><div class="row" id="actions"><button id="prev">Anterior</button><button id="btnOpenBurst">Ráfaga</button><button id="shoot" class="gold">Foto</button><button id="upload">Subir</button><button id="next">Siguiente</button></div></div>
 <input hidden id="camera" type="file" capture="environment" accept="image/*"><input hidden id="files" type="file" multiple accept="image/*">
 </section>
 <section id="tower" hidden><div id="projectMenu"></div><h1>Cobertura de la torre</h1><p>Ubicaciones con evidencia · 10 por nivel</p>
@@ -119,4 +119,4 @@
   </div>
 </div>
 
-<script src="qr.js"></script><script src="pro.js"></script><script src="ocr/tesseract.min.js"></script><script src="studio.js"></script><script src="app.js"></script></body></html>
+<script src="qr.js"></script><script src="pro.js"></script><script src="ocr/tesseract.min.js"></script><script src="studio.js"></script><script src="lux.js"></script><script src="app.js"></script></body></html>
