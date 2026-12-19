@@ -230,12 +230,3 @@ body:has(#previewModal.open){overflow:hidden}
 #latest9{object-fit:cover;border-radius:8px}
 #burstModal label{margin-top:4px}
 .sheet8 textarea{max-width:100%;width:100%}
-#burstModal.rapid91 #burstVideo{height:52dvh}
-#btnOpenBurst,#inspector91{color:var(--accent)}
-#folder,#walk,#inspector91{min-width:0;padding-inline:6px;font-size:13px}
-#actions:has(#prev:not([hidden])) button{padding-inline:2px;font-size:12px;min-width:0;flex:1}
-#actions:has(#prev:not([hidden])) #shoot svg{display:none}
-#capture #folder{flex:1.45;font-size:14px}#walk,#inspector91{flex:1}
-.answer10{white-space:pre-wrap;overflow-wrap:anywhere;font:500 14px/1.55 system-ui;background:var(--bg);color:var(--text);max-height:36dvh;overflow:auto;padding:14px;border-radius:12px}
-.sheet8 .grid9 button{font-size:13px;padding:6px;line-height:1.25}
-#inspector91{font-size:12px;padding:4px}

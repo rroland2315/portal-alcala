@@ -230,7 +230,7 @@
 
   async function saveCapturedImageElement(imgEl, offsetMs = 0, source=null) {
     if(imgEl.videoWidth){const snap=surface(imgEl.videoWidth,imgEl.videoHeight);snap.getContext('2d').drawImage(imgEl,0,0);imgEl=snap}
-    const analysis=burstStream&&!inspectMode?analyze9(imgEl):check9(imgEl);if(!analysis)return null
+    const analysis=check9(imgEl);if(!analysis)return null
     const folderObj = FOLDERS.find(f => f.id === currentFolderId);
     const partida = document.getElementById('partidaSelect').value;
     const subzona = (folderObj.category === 'niveles' || folderObj.category === 'estacionamientos') ? currentSubzona : '';
@@ -276,7 +276,7 @@
     if(pinDraft)Object.assign(photoRecord,pinDraft)
     await persist(photoRecord,'Registro inicial');
     session9.add(analysis.hash9)
-    if(burstStream&&inspectMode){$('latest9').src=url(blob);$('latest9').hidden=false}
+    if(burstStream){$('latest9').src=url(blob);$('latest9').hidden=false}
     return folderObj;
   }
 
@@ -359,13 +359,7 @@ const reset8=editor8(canvas,ctx);window.reset8=reset8
   // =========================================================
   // CÁMARA CONTINUA (MODO RÁFAGA EN OBRA)
   // =========================================================
-  let inspectMode=false
-  async function openBurstCamera(event) {
-    if(burstStream||busy||!db)return
-    inspectMode=event.currentTarget.id==='inspector91'
-    if(!inspectMode&&!valid())return
-    $('burstModal').classList.toggle('rapid91',!inspectMode)
-    $('inspect9').hidden=!inspectMode
+  async function openBurstCamera() {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       alert('Tu navegador no permite cámara continua aquí; usa el botón " Foto".');
       return;
@@ -376,8 +370,7 @@ const reset8=editor8(canvas,ctx);window.reset8=reset8
         audio: false
       });
       const video = document.getElementById('burstVideo');
-      video.srcObject = burstStream;ghost8();if(inspectMode)inspector9()
-      $('burstModal').querySelector('.modal-content').scrollTop=0
+      video.srcObject = burstStream;ghost8();inspector9();
       burstCount = 0;
 
       const folderObj = FOLDERS.find(f => f.id === currentFolderId);
@@ -394,21 +387,20 @@ const reset8=editor8(canvas,ctx);window.reset8=reset8
   function closeBurstCamera() {$('overlay8').replaceChildren();
     if (burstStream) {
       burstStream.getTracks().forEach(t => t.stop());
-      burstStream = null;$('burstVideo').srcObject=null;
+      burstStream = null;
     }
     document.getElementById('burstModal').classList.remove('open');
     refreshUI().then(()=>{if(burstCount)revealShots()});
   }
 
-  $('inspector91').addEventListener('click',openBurstCamera)
   document.getElementById('btnOpenBurst').addEventListener('click', openBurstCamera);
   document.getElementById('btnCloseBurst').addEventListener('click', closeBurstCamera);
 
   document.getElementById('btnTakeBurstShot').addEventListener('click', async () => {
     const video = document.getElementById('burstVideo');
-    if (!burstStream || !video || video.readyState < 2) return;
+    if (!video || video.readyState < 2) return;
     if(busy)return
-    if(inspectMode&&!valid()){$('inspect9').querySelector('input').focus();return}
+    if(!valid()){$('inspect9').querySelector('input').focus();return}
     $('btnCloseBurst').disabled=true
     $('inspect9').inert=true;try{if(!await lock(()=>saveCapturedImageElement(video,burstCount)))return}finally{$('inspect9').inert=false;$('btnCloseBurst').disabled=false}
     burstCount++;
@@ -699,7 +691,7 @@ function capture(){ $('safety8').hidden=discipline!==disciplines[2];
  $('noteLabel').textContent=currentStatus==='Avance'?'Nota en sitio (opcional)':'Descripción del pendiente *'
  $('notaInput').placeholder=currentStatus==='Avance'?'Añadir detalle':'¿Qué debe corregir '+currentTeam+'?'
  $('target').textContent=[folder().label,currentSubzona,currentTeam,discipline===disciplines[2]?'Seguridad':task()==='Cableado'||task()==='Telefonía'?task():discipline,urgent?'¡Urgente!':isIssue?'Pendiente':null].filter(Boolean).join(' · ')
- $('prev').hidden=$('next').hidden=!walking;$('btnOpenBurst').hidden=false;$('upload').hidden=walking
+ $('prev').hidden=$('next').hidden=!walking;$('btnOpenBurst').hidden=$('upload').hidden=walking
  $('prev').disabled=currentSubzona===apt[0];$('next').disabled=currentSubzona===apt[7]
 }
 $('walk').onclick=()=>{walking=!walking;if(!apt.includes(currentSubzona)){currentSubzona=apt[0];$('notaInput').value=''}capture()}
@@ -1092,8 +1084,6 @@ function home(){
  ['Personal hoy',entries('staff',today).length?people(today):'—',()=>openWork('staff')]]){
  const b=button(cards,'',fn,value?cls||'':'');el('strong',b,value);el('small',b,title)
  }
- const ai=button(root,'LUX AI  ·  Consultar obra',lux10,'voucherAccess')
- el('small',ai,'Informe diario · Pendientes · Materiales')
  const quick9=el('div',root,'','bar9')
  button(quick9,'Cobertura de hoy',coverage9);button(quick9,'Informe semanal',week9)
  const shortcut=button(root,'Vales de materiales',()=>openWork('vale'),'voucherAccess')
@@ -1604,7 +1594,7 @@ function signature72(form){
  button(d,'Limpiar firma',clear)
  return async()=>signed?new Promise(res=>c.toBlob(res,'image/jpeg',.92)):null
 }
-function attach72(form,quick,fields){
+function attach72(form,quick){
  const inputs=[]
  const attach=(title,required=false)=>{
  const group=el('div',form,'','attach72')
@@ -1617,7 +1607,6 @@ function attach72(form,quick,fields){
  const clear=button(group,'Quitar foto',()=>{n.value='';thumb.hidden=clear.hidden=true;thumb.removeAttribute('src')})
  clear.hidden=true
  n.onchange=()=>{thumb.hidden=clear.hidden=!n.files.length;if(n.files.length)thumb.src=url(n.files[0])}
- if(fields&&title==='Hoja firmada')button(group,'Leer vale · LUX AI',()=>{if(!n.files.length)return alert('Tomá o seleccioná la foto de la hoja firmada.');voucher10(n.files[0],fields)},'wide')
  inputs.push([title,n])
  }
  attach('Hoja firmada',quick)
@@ -1661,7 +1650,7 @@ function voucherForm(old,mode='detail',copy){
  const issuer=field(more,'Entrega','text',v.issuer||localStorage.supervisor||'')
  const activity=field(more,'Actividad','text',v.activity||task())
  const notes=field(more,'Observaciones','area',copy?'':v.notes||'')
- const lines=[];let append
+ const lines=[]
  if(!quick){
  const dl=el('datalist',form);dl.id='catalog72'
  for(const name of catalogNames())dl.append(new Option(name,name))
@@ -1687,19 +1676,11 @@ function voucherForm(old,mode='detail',copy){
  const item={box,name,unit,req,qty,base:locked?m:null};lines.push(item)
  if(!locked)button(box,'Quitar material',()=>{lines.splice(lines.indexOf(item),1);box.remove();dirty=true})
  }
- append=items=>{
- for(const m of items){
- if(lines.some(l=>norm72(l.name.value)===norm72(m.name)&&l.unit.value===m.unit))continue
- const empty=lines.findIndex(l=>!l.name.value&&!l.req.value&&!Number(l.qty.value))
- if(empty>=0)lines.splice(empty,1)[0].box.remove()
- line(m)
- }
- }
  if(v.lines?.length)for(const m of v.lines)line(m,posted)
  else line()
  if(!posted)button(form,'+ Agregar material',()=>{line();dirty=true},'wide')
  }
- const photos=attach72(form,quick,frozen?null:{level,zone,team,receiver,requester,notes,zones,append}),sign=signature72(form)
+ const photos=attach72(form,quick),sign=signature72(form)
  const submit=el('button',form,back?'Confirmar devolución':quick?'Guardar hoja firmada':'Revisar y guardar','wide gold')
  form.onsubmit=async e=>{
  e.preventDefault();if(submit.disabled||!db)return
